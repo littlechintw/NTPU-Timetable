@@ -11,23 +11,19 @@ import {
   parseKeywords,
   programOptions,
 } from '@/utils/courseFilter'
+import type { Course, CourseListEntry, FilterKey, Filters } from '@/types'
 import { hasTimeConflict } from '@/utils/courseTime'
-import { toListItem } from '@/utils/courseFormat'
+import { courseName, toListItem } from '@/utils/courseFormat'
 import { useCourseDataStore } from './courseData'
 import { useSelectionStore } from './selection'
-import { storageGet, storageSet } from '@/utils/storage'
+import { STORAGE_KEYS, storageGetJSON, storageSet } from '@/utils/storage'
 
 const PAGE_SIZE = 50
-const PROGRAM_KEY = 'programFilter'
 
 // 學制（大學部／進修／碩博…）通常每次都一樣，記在瀏覽器裡，下次不用重選
-const readSavedPrograms = () => {
-  try {
-    const saved = JSON.parse(storageGet(PROGRAM_KEY) || '[]')
-    return Array.isArray(saved) ? saved.filter((program) => programOptions.includes(program)) : []
-  } catch {
-    return []
-  }
+const readSavedPrograms = (): string[] => {
+  const saved = storageGetJSON<unknown>(STORAGE_KEYS.programFilter, [])
+  return Array.isArray(saved) ? saved.filter((program) => programOptions.includes(program)) : []
 }
 
 export const useSearchStore = defineStore('search', () => {
@@ -35,9 +31,9 @@ export const useSearchStore = defineStore('search', () => {
   const selection = useSelectionStore()
 
   const keyword = ref('')
-  const filters = ref({ ...createEmptyFilters(), programs: readSavedPrograms() })
+  const filters = ref<Filters>({ ...createEmptyFilters(), programs: readSavedPrograms() })
   const hideConflicts = ref(false) // 只列出不會和已選課程衝堂的課
-  const results = shallowRef([]) // 符合條件的原始課程資料，已依符合程度排序
+  const results = shallowRef<Course[]>([]) // 符合條件的原始課程資料，已依符合程度排序
   const hasSearched = ref(false)
   const undeterminedCount = ref(0) // 通過其他條件、但因上課時間未定而被時間篩選排除的課程數
   const visibleCount = ref(PAGE_SIZE)
@@ -54,13 +50,13 @@ export const useSearchStore = defineStore('search', () => {
   const hiddenCount = computed(() => Math.max(0, results.value.length - visibleCount.value))
 
   // 一次只渲染 PAGE_SIZE 筆；conflictWith 列出與它衝堂的已選課程名稱（不與自己比對）
-  const visibleResults = computed(() =>
+  const visibleResults = computed<CourseListEntry[]>(() =>
     results.value.slice(0, visibleCount.value).map((course) => {
       const conflictWith = selection.courses
         .filter(
           (selected) => selected.courseID !== course.courseID && hasTimeConflict(course, selected),
         )
-        .map((selected) => selected.title?.ch || selected.courseID)
+        .map(courseName)
       return { ...toListItem(course), conflictWith }
     }),
   )
@@ -88,7 +84,7 @@ export const useSearchStore = defineStore('search', () => {
     undeterminedCount.value = 0
   }
 
-  let trackTimer = null
+  let trackTimer: ReturnType<typeof setTimeout> | undefined
   function run() {
     visibleCount.value = PAGE_SIZE
     const keywords = parseKeywords(keyword.value)
@@ -97,7 +93,7 @@ export const useSearchStore = defineStore('search', () => {
       return
     }
 
-    const matched = []
+    const matched: Course[] = []
     let undetermined = 0
     for (const course of courseData.courses) {
       if (!matchesKeywords(course, keywords)) continue
@@ -131,12 +127,12 @@ export const useSearchStore = defineStore('search', () => {
 
   watch(
     () => filters.value.programs,
-    (programs) => storageSet(PROGRAM_KEY, JSON.stringify(programs)),
+    (programs) => storageSet(STORAGE_KEYS.programFilter, JSON.stringify(programs)),
     { deep: true },
   )
 
   // 邊打字邊搜尋：停止輸入一小段時間後自動執行；課程資料載入完成時也補跑一次
-  let debounceTimer = null
+  let debounceTimer: ReturnType<typeof setTimeout> | undefined
   watch(keyword, () => {
     clearTimeout(debounceTimer)
     debounceTimer = setTimeout(run, 180)
@@ -165,7 +161,7 @@ export const useSearchStore = defineStore('search', () => {
     visibleCount.value += PAGE_SIZE
   }
 
-  function toggleFilter(category, value) {
+  function toggleFilter(category: FilterKey, value: string) {
     const list = filters.value[category]
     const index = list.indexOf(value)
     if (index > -1) list.splice(index, 1)
@@ -173,7 +169,7 @@ export const useSearchStore = defineStore('search', () => {
     run()
   }
 
-  function removeFilter(category, value) {
+  function removeFilter(category: FilterKey, value: string) {
     const list = filters.value[category]
     const index = list.indexOf(value)
     if (index === -1) return
@@ -189,7 +185,7 @@ export const useSearchStore = defineStore('search', () => {
   }
 
   // 只接受完全符合系所清單的名稱，避免打錯字或打到一半就套用篩選；回傳是否成功
-  function addDepartment(name) {
+  function addDepartment(name: string): boolean {
     const value = name.trim()
     if (!value || !courseData.departments.includes(value)) return false
     if (!filters.value.departments.includes(value)) {

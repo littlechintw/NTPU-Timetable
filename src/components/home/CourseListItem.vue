@@ -26,9 +26,7 @@
         >
       </div>
       <div class="course-tags">
-        <span v-if="hasConflict" class="tag tag-danger"
-          >衝堂：{{ item.conflictWith.join('、') }}</span
-        >
+        <span v-if="hasConflict" class="tag tag-danger">衝堂：{{ conflictWith.join('、') }}</span>
         <span
           v-for="tag in item.tags"
           :key="tag.text"
@@ -57,19 +55,20 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppIcon from '@/components/AppIcon.vue'
 import { computed } from 'vue'
+import type { CourseListEntry } from '@/types'
 
-const props = defineProps({
-  // { courseID, name, teacher, credit, department, times, tags, conflictWith? }
-  item: { type: Object, required: true },
-  selected: { type: Boolean, default: false },
-  removeStyle: { type: Boolean, default: false }, // 已選課程清單：按鈕直接顯示「移除」
-})
-defineEmits(['open', 'toggle', 'hover'])
+const props = defineProps<{
+  item: CourseListEntry
+  selected?: boolean
+  removeStyle?: boolean // 已選課程清單：按鈕直接顯示「移除」
+}>()
+defineEmits<{ open: []; toggle: []; hover: [inside: boolean] }>()
 
-const hasConflict = computed(() => (props.item.conflictWith || []).length > 0)
+const conflictWith = computed(() => props.item.conflictWith ?? [])
+const hasConflict = computed(() => conflictWith.value.length > 0)
 </script>
 
 <style scoped>

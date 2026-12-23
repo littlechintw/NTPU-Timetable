@@ -21,16 +21,13 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
 
-defineProps({
-  title: { type: String, required: true },
-  maxWidth: { type: String, default: '640px' },
-})
-const emit = defineEmits(['close'])
+withDefaults(defineProps<{ title: string; maxWidth?: string }>(), { maxWidth: '640px' })
+const emit = defineEmits<{ close: [] }>()
 
-const onKeydown = (event) => {
+const onKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') emit('close')
 }
 

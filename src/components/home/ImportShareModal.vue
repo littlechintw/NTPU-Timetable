@@ -13,7 +13,7 @@
         <input
           id="import-name"
           v-model="name"
-          class="name-input"
+          class="text-input"
           data-tour="import-name"
           :maxlength="MAX_NAME_LENGTH"
           placeholder="例如：小明的課表"
@@ -37,18 +37,18 @@
   </BaseModal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import BaseModal from './BaseModal.vue'
 import { MAX_NAME_LENGTH } from '@/stores/selection'
 
-const props = defineProps({
-  count: { type: Number, required: true }, // 連結裡的課程數
-  suggestedName: { type: String, default: '分享的課表' },
-  currentName: { type: String, required: true },
-  currentCount: { type: Number, required: true },
-})
-const emit = defineEmits(['new', 'replace', 'cancel'])
+const props = defineProps<{
+  count: number // 連結裡的課程數
+  suggestedName: string
+  currentName: string
+  currentCount: number
+}>()
+const emit = defineEmits<{ new: [name: string]; replace: []; cancel: [] }>()
 
 const name = ref(props.suggestedName)
 
@@ -96,22 +96,6 @@ const saveAsNew = () => emit('new', name.value.trim() || props.suggestedName)
 .name-row {
   display: flex;
   gap: 0.5rem;
-}
-
-.name-input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.5rem 0.7rem;
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  font-size: 1rem;
-}
-
-.name-input:focus {
-  outline: none;
-  border-color: var(--brand-1);
-  box-shadow: 0 0 0 3px var(--brand-ring);
 }
 
 @media (max-width: 480px) {

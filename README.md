@@ -26,49 +26,49 @@
 
 ## 技術棧
 
-- [Vue 3](https://vuejs.org/)（`<script setup>`） + [Vite](https://vite.dev/)
-- [Vue Router](https://router.vuejs.org/)、[Pinia](https://pinia.vuejs.org/)
+- [Vue 3](https://vuejs.org/)（`<script setup>`）+ [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vite.dev/)
+- 狀態管理：[Pinia](https://pinia.vuejs.org/)；測試：[Vitest](https://vitest.dev/)
 - 課程資料爬蟲：Python（`requests` + `BeautifulSoup`），見 [`clawer/main.py`](clawer/main.py)
 - 部署：GitHub Actions 建置後發布到 GitHub Pages（自訂網域 `ntpu-timetable.littlechin.tw`）
 
 ## 開發
 
-需要 Node.js `^20.19.0` 或 `>=22.12.0`。
+需要 Node.js `>=22.12.0`。
 
 ```sh
-npm install    # 安裝依賴
-npm run dev    # 啟動開發伺服器（含 HMR）
-npm run build  # 建置正式版本到 dist/
-npm run lint   # ESLint 檢查並自動修正
-npm run format # Prettier 格式化 src/
+npm install         # 安裝依賴
+npm run dev         # 啟動開發伺服器（含 HMR）
+npm test            # 執行單元測試
+npm run type-check  # TypeScript 型別檢查
+npm run build       # 型別檢查後建置正式版本到 dist/
+npm run lint        # ESLint 檢查並自動修正
+npm run format      # Prettier 格式化 src/ 與 tests/
 ```
-
-開發模式下，前端會直接讀取 repo 內既有的 `clawer/all_course_list.json` 與 `config.json`；正式部署時，CI 會把這兩個檔案複製進 `public/` 再建置（見 [`.github/workflows/Build.yml`](.github/workflows/Build.yml)）。
 
 ### 專案結構
 
 ```
 src/
-├─ views/HomeView.vue        # 首頁版面（桌面並列／手機分頁）、分享連結的匯入
-├─ components/home/          # 首頁元件：找課側欄、搜尋與篩選、課程列、課表、課程資訊／分享／說明／異動通知視窗
+├─ views/HomeView.vue        # 首頁版面（桌面並列／手機分頁）與各視窗的接線
+├─ components/home/          # 首頁元件
+│  ├─ CourseSidebar          #   找課側欄：搜尋列 + 搜尋結果／已選課程清單
+│  ├─ CourseSearchPanel      #   搜尋列與已套用的篩選條件
+│  ├─ CourseFilterPanel      #   篩選選項（含 TimeSlotGrid 上課時間格）
+│  ├─ TimetablePanel         #   課表區塊：工具列、格子、圖例
+│  ├─ TimetableToolbar       #   切換課表、學分摘要、分享、存圖
+│  ├─ TimetableGrid          #   課表格子與色塊
+│  └─ *Modal                 #   課程資訊／分享／匯入分享／存成圖片／我的課表／說明／異動通知
 ├─ components/               # 全站共用：圖示（AppIcon）、提示訊息（ToastHost）
-├─ composables/              # 加入／移除課程的共同流程（含復原提示）
-├─ stores/                   # Pinia：課程資料、已選課程（localStorage）、搜尋與篩選、介面狀態
-├─ utils/                    # 純函式：時間／衝堂判斷、篩選比對與排序、顯示格式、課表色塊建構
-├─ config/links.js           # 對外連結（教學影片、說明文件、回報信箱）
-├─ assets/ui.css             # 共用的卡片／按鈕／標籤樣式
-├─ App.vue                   # 版面外框、頂部導覽列、深淺色的顏色變數
-└─ router/                   # 路由設定
+├─ composables/              # 加入／移除課程（courseActions）、分享連結（shareLink）、課表顯示內容（timetableView）
+├─ stores/                   # Pinia：課程資料、課表與已選課程（localStorage）、搜尋與篩選、介面狀態
+├─ utils/                    # 純函式：時間／衝堂、篩選與排序、顯示格式、課表色塊、匯出圖片、文字斷行
+├─ types.ts                  # 共用型別（課程資料、課表、色塊、篩選條件…）
+├─ config/links.ts           # 對外連結與設定（教學影片、說明文件、GA 評估 ID、回報信箱）
+├─ assets/ui.css             # 共用的卡片／按鈕／標籤／輸入框樣式
+└─ App.vue                   # 版面外框、頂部導覽列、深淺色的顏色變數
 
+tests/                       # Vitest 單元測試（衝堂、課表色塊、篩選、分享連結、課表儲存與異動比對…）
 scripts/docs-media/          # 產生說明文件的截圖、教學影片、PDF 說明書（見該資料夾的 README）
-
-clawer/
-├─ main.py                  # 課程資料爬蟲
-├─ check_next_semester.py   # 偵測下一學期是否已開放，自動切換 config.json
-├─ all_course_list.json     # 目前學期的課程資料（由爬蟲產生）
-└─ *all_course_list.json    # 歷史學期資料存檔
-
-config.json              # 目前顯示的學年、學期（爬蟲與前端共用）
 ```
 
 ### 課程資料
@@ -84,7 +84,7 @@ python3 clawer/main.py
 
 `config.json` 的學年學期不用再手動切換：[`.github/workflows/CheckNextSemester.yml`](.github/workflows/CheckNextSemester.yml) 會在 12-2 月、6-8 月的週二、五自動探測下一學期是否已在北大課程查詢系統開放，一偵測到就更新 `config.json` 並立即跑一次爬蟲。
 
-每次開啟時前端會把已選課程和最新資料比對：同學期內容有變（改時間、教室、老師）的課會自動更新並留在課表，停開或換學期的課會移除，兩者都會跳出通知列出異動前後的內容（見 [`reconcile`](src/stores/selection.js)）。
+每次開啟時前端會把已選課程和最新資料比對：同學期內容有變（改時間、教室、老師）的課會自動更新並留在課表，停開的課會移除並通知；換學期時，上學期的課會整批移到「過去學期」保留（唯讀），課表清空重排。分享連結帶有學期，別的學期的連結不會被載入（見 [`reconcile`](src/stores/selection.ts)）。
 
 ### 說明文件與教學影片
 
@@ -96,7 +96,7 @@ npm install
 npm run all   # 截圖 → PDF 說明書 → 教學影片
 ```
 
-影片上傳到 YouTube 之後，把網址填進 [`src/config/links.js`](src/config/links.js) 的 `TUTORIAL_VIDEO_URL`，網站的「使用說明」視窗就會出現「教學影片」按鈕。
+影片上傳到 YouTube 之後，把網址填進 [`src/config/links.ts`](src/config/links.ts) 的 `TUTORIAL_VIDEO_URL`，網站的「使用說明」視窗就會出現「教學影片」按鈕。
 
 ## 問題回報
 

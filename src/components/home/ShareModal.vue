@@ -14,7 +14,7 @@
         :value="url"
         readonly
         aria-label="課表連結"
-        @focus="$event.target.select()"
+        @focus="($event.target as HTMLInputElement).select()"
       />
       <button class="btn btn-primary" data-tour="share-copy" @click="copy">
         <AppIcon :name="copied ? 'check' : 'copy'" :size="14" />
@@ -44,18 +44,18 @@
   </BaseModal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { track } from '@/utils/analytics'
 import { onMounted, ref } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import BaseModal from './BaseModal.vue'
 
-const props = defineProps({
-  url: { type: String, required: true },
-  name: { type: String, default: '' },
-  count: { type: Number, default: 0 },
-})
-defineEmits(['close'])
+const props = defineProps<{
+  url: string
+  name: string // 課表名稱
+  count: number // 課程數
+}>()
+defineEmits<{ close: [] }>()
 
 const qrSvg = ref('')
 const copied = ref(false)

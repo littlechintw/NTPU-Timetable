@@ -10,7 +10,7 @@
     "all": "node capture-screenshots.mjs && node build-manual.mjs && node record-tutorial.mjs"
   },
   "dependencies": {
-    "puppeteer-core": "^26.3.0",
-    "marked": "^16.0.0"
+    "marked": "^18.4.4",
+    "puppeteer-core": "^26.3.0"
   }
 }

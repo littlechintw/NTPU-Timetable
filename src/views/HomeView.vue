@@ -1,7 +1,11 @@
 <template>
   <div class="home" :class="`tab-${ui.mobileTab}`">
-    <CourseDetailModal :course="detailCourse" @close="detailCourse = null" />
-    <CourseChangeNoticeModal :notices="changeNotices" @close="changeNotices = []" />
+    <CourseDetailModal v-if="detailCourse" :course="detailCourse" @close="detailCourse = null" />
+    <CourseChangeNoticeModal
+      :notices="changeNotices"
+      :term="courseData.term"
+      @close="changeNotices = []"
+    />
     <HelpModal v-if="ui.helpOpen" @close="ui.closeHelp()" />
     <ShareModal
       v-if="shareOpen"
@@ -11,7 +15,12 @@
       @close="shareOpen = false"
     />
 
-    <TimetablesModal v-if="timetablesOpen" @close="timetablesOpen = false" />
+    <TimetablesModal
+      v-if="timetablesOpen"
+      @close="timetablesOpen = false"
+      @view-archive="openArchive"
+    />
+    <ArchiveModal v-if="viewingArchive" :archive="viewingArchive" @close="viewingArchive = null" />
 
     <!-- 開啟別人分享的課表連結、而自己已經有課表時：存成新課表，或取代目前這份 -->
     <ImportShareModal
@@ -20,7 +29,7 @@
       :suggested-name="pendingShare.name"
       :current-name="selection.active.name"
       :current-count="selection.courses.length"
-      @new="(name) => importAsNew(name)"
+      @new="importAsNew"
       @replace="importReplace"
       @cancel="cancelImport"
     />
@@ -31,7 +40,7 @@
       </aside>
 
       <main class="timetable-pane">
-        <TimetableGrid
+        <TimetablePanel
           @open="openDetail"
           @share="shareOpen = true"
           @timetables="timetablesOpen = true"
@@ -66,148 +75,65 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
-import { computed, onMounted, ref } from 'vue'
+import ArchiveModal from '@/components/home/ArchiveModal.vue'
 import CourseChangeNoticeModal from '@/components/home/CourseChangeNoticeModal.vue'
 import CourseDetailModal from '@/components/home/CourseDetailModal.vue'
 import CourseSidebar from '@/components/home/CourseSidebar.vue'
-import ImportShareModal from '@/components/home/ImportShareModal.vue'
 import HelpModal from '@/components/home/HelpModal.vue'
+import ImportShareModal from '@/components/home/ImportShareModal.vue'
 import ShareModal from '@/components/home/ShareModal.vue'
+import TimetablePanel from '@/components/home/TimetablePanel.vue'
 import TimetablesModal from '@/components/home/TimetablesModal.vue'
-import TimetableGrid from '@/components/home/TimetableGrid.vue'
+import { useShareLink } from '@/composables/shareLink'
 import { useCourseDataStore } from '@/stores/courseData'
 import { useSelectionStore } from '@/stores/selection'
-import { track } from '@/utils/analytics'
 import { useUiStore } from '@/stores/ui'
-
-const SHARE_PARAM = 'courses'
-const SHARE_NAME_PARAM = 'name'
-const SHARED_DEFAULT_NAME = '分享的課表'
+import type { ArchivedTimetable, ChangeNotice, Course } from '@/types'
+import { track } from '@/utils/analytics'
 
 const courseData = useCourseDataStore()
 const selection = useSelectionStore()
 const ui = useUiStore()
+const { shareUrl, pendingShare, handleShareLink, importAsNew, importReplace, cancelImport } =
+  useShareLink()
 
-const detailCourse = ref(null) // 課程資訊視窗顯示的課程，null 表示關閉
-const changeNotices = ref([]) // 課程異動通知，空陣列表示關閉
+const detailCourse = ref<Course | null>(null) // 課程資訊視窗顯示的課程，null 表示關閉
+const changeNotices = ref<ChangeNotice[]>([]) // 課程異動通知，空陣列表示關閉
 const shareOpen = ref(false)
 const timetablesOpen = ref(false)
-const pendingShare = ref(null) // 等待使用者決定怎麼處理的分享課表：{ name, courses }
+const viewingArchive = ref<ArchivedTimetable | null>(null) // 正在查看的過去學期課表
 
-const openDetail = (courseID) => {
+const openArchive = (archive: ArchivedTimetable) => {
+  timetablesOpen.value = false
+  viewingArchive.value = archive
+  track('archive_view')
+}
+
+const openDetail = (courseID: string) => {
   const course = courseData.getCourse(courseID)
   if (!course) return
   detailCourse.value = course
   track('course_detail_open')
 }
 
-// 分享連結：把課號和課表名稱放在網址參數裡（?courses=U1066,U1206&name=…）。
-// 連結本身就是當下的內容，對方開啟後由最新課程資料還原；之後再修改課表，舊連結不會跟著變
-const shareUrl = computed(() => {
-  const url = new URL(window.location.href)
-  url.search = ''
-  url.hash = ''
-  const ids = selection.courses.map((course) => course.courseID).join(',')
-  return `${url.toString()}?${SHARE_PARAM}=${ids}&${SHARE_NAME_PARAM}=${encodeURIComponent(selection.active.name)}`
-})
-
-const finishImport = (message) => {
-  pendingShare.value = null
-  ui.mobileTab = 'timetable'
-  ui.showToast(message)
-}
-
-const importAsNew = (name) => {
-  track('share_import', { choice: 'new' })
-  const timetable = selection.createTimetable(name, pendingShare.value.courses)
-  finishImport(`已存成新課表「${timetable.name}」，原本的課表還在，可以從上方切換`)
-}
-
-const cancelImport = () => {
-  track('share_import', { choice: 'cancel' })
-  pendingShare.value = null
-}
-
-const importReplace = () => {
-  track('share_import', { choice: 'replace' })
-  const count = pendingShare.value.courses.length
-  selection.replaceAll(pendingShare.value.courses.map((course, index) => ({ ...course, index })))
-  finishImport(`已用分享的課表取代（${count} 門課）`)
-}
-
-const sameCourses = (list, ids) =>
-  list.length === ids.length && list.every((course) => ids.includes(course.courseID))
-
-// 回傳是否處理了分享連結
-const handleShareLink = () => {
-  const params = new URLSearchParams(window.location.search)
-  const raw = params.get(SHARE_PARAM)
-  if (!raw) return false
-  const sharedName = (params.get(SHARE_NAME_PARAM) || '').trim().slice(0, 20)
-
-  // 處理完就把參數拿掉，之後重新整理才不會又跳出來
-  params.delete(SHARE_PARAM)
-  params.delete(SHARE_NAME_PARAM)
-  const query = params.toString()
-  window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : ''))
-
-  const ids = [
-    ...new Set(
-      raw
-        .split(',')
-        .map((id) => id.trim())
-        .filter(Boolean),
-    ),
-  ]
-  const courses = ids.map((id) => courseData.getCourse(id)).filter(Boolean)
-  if (courses.length === 0) {
-    ui.showToast('分享連結裡的課程在目前學期找不到')
-    return true
-  }
-  const foundIDs = courses.map((course) => course.courseID)
-
-  // 已經存過一模一樣的課表：直接切換過去，不用再問
-  const existing = selection.timetables.find((timetable) =>
-    sameCourses(timetable.courses, foundIDs),
-  )
-  if (existing) {
-    const isCurrent = existing.id === selection.activeID
-    track('share_import', { choice: 'already_saved' })
-    selection.switchTimetable(existing.id)
-    ui.mobileTab = 'timetable'
-    ui.showToast(
-      isCurrent
-        ? `連結裡的課表和你目前的「${existing.name}」一模一樣，不需要另外儲存`
-        : `這份課表你已經存過了，已切換到「${existing.name}」`,
-      { duration: 7000 },
-    )
-    return true
-  }
-
-  pendingShare.value = { name: sharedName || SHARED_DEFAULT_NAME, courses }
-  // 目前的課表是空的：不會蓋掉任何東西，直接載入
-  if (selection.courses.length === 0) {
-    track('share_import', { choice: 'auto_empty' })
-    const count = courses.length
-    selection.replaceAll(courses.map((course, index) => ({ ...course, index })))
-    if (sharedName && selection.timetables.length > 1)
-      selection.renameTimetable(selection.activeID, sharedName)
-    finishImport(`已載入分享的課表（${count} 門課）`)
-  }
-  return true
-}
-
 onMounted(async () => {
   await courseData.load()
   if (!courseData.isLoaded) return
 
-  // 課程資料是定期重新抓取的，先確認已選課程沒有被下架或改時間，有的話會被移出並列在通知裡
-  changeNotices.value = selection.reconcile(courseData.getCourse)
+  // 課程資料是定期重新抓取的：已選課程有異動的話會被更新或移出，並列在通知裡
+  if (!courseData.term) return
+  changeNotices.value = selection.reconcile(courseData.getCourse, courseData.term)
   if (changeNotices.value.length > 0) {
     const updated = changeNotices.value.filter((notice) => notice.type === 'updated').length
-    track('course_change_notice', { updated, removed: changeNotices.value.length - updated })
+    const archived = changeNotices.value.filter((notice) => notice.type === 'archived').length
+    track('course_change_notice', {
+      updated,
+      archived,
+      removed: changeNotices.value.length - updated - archived,
+    })
   }
   const shared = handleShareLink()
 

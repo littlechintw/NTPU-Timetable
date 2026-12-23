@@ -119,3 +119,69 @@
   color: var(--success-text);
   font-weight: 600;
 }
+
+/* 色塊顏色依課程類別區分（顏色變數定義在 App.vue，深淺色模式各一組） */
+.kind-required {
+  --kind-bg: var(--kind-required-bg);
+  --kind-accent: var(--kind-required-accent);
+}
+
+.kind-elective {
+  --kind-bg: var(--kind-elective-bg);
+  --kind-accent: var(--kind-elective-accent);
+}
+
+.kind-general {
+  --kind-bg: var(--kind-general-bg);
+  --kind-accent: var(--kind-general-accent);
+}
+
+.kind-mixed {
+  --kind-bg: var(--kind-mixed-bg);
+  --kind-accent: var(--kind-mixed-accent);
+}
+
+/* 視窗裡的文字輸入框（課表名稱等） */
+.text-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 1rem;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--brand-1);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+/* 分段按鈕：幾個選項裡選一個 */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.8rem;
+  border: none;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: none;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  color: var(--brand-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}

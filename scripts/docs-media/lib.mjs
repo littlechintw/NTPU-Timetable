@@ -152,8 +152,13 @@ export const seedSelection = async (page, courseIDs, { helpSeen = true } = {}) =
       const courses = ids
         .map((id) => data.data.find((course) => course.courseID === id))
         .filter(Boolean)
-        .map((course, index) => ({ ...course, index }))
-      localStorage.setItem('SelectCourse', JSON.stringify(courses))
+      localStorage.setItem(
+        'Timetables',
+        JSON.stringify({
+          activeID: 'demo',
+          timetables: [{ id: 'demo', name: '我的課表', courses }],
+        }),
+      )
       if (seen) localStorage.setItem('helpSeen', '1')
     },
     courseIDs,

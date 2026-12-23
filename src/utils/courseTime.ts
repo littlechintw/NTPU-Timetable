@@ -1,5 +1,7 @@
 // 課程時間相關的純函式：節次／時段定義、時間篩選、衝堂判斷、課表格子座標。
-// 這裡不碰任何 Vue 狀態，方便直接用 node 對真實資料驗證。
+// 這裡不碰任何 Vue 狀態，方便單獨測試。
+
+import type { Course, CourseDetail, Period, ValidCourseDetail } from '@/types'
 
 export const timeDays = ['週一', '週二', '週三', '週四', '週五', '週六', '週日']
 
@@ -11,45 +13,46 @@ export const timePeriods = [
 ]
 
 // 產生時間篩選字串，例如 getTimeSlot(3, 'afternoon') => '週三下午'
-export const getTimeSlot = (day, periodKey) => {
+export const getTimeSlot = (day: number, periodKey: string): string => {
   const period = timePeriods.find((p) => p.key === periodKey)
   return `${timeDays[day - 1]}${period ? period.label : ''}`
 }
 
 export const timeSlotOptions = timeDays.flatMap((day) => timePeriods.map((p) => `${day}${p.label}`))
 
-const timeSlotMapping = Object.fromEntries(
+const timeSlotMapping: Record<string, { day: number; sessions: number[] }> = Object.fromEntries(
   timeDays.flatMap((day, idx) =>
     timePeriods.map((p) => [`${day}${p.label}`, { day: idx + 1, sessions: p.sessions }]),
   ),
 )
 
 // 篩選標籤的縮寫：「週三下午」→「三下」
-export const shortTimeSlotLabel = (slot) =>
+export const shortTimeSlotLabel = (slot: string): string =>
   slot.replace('週', '').replace('上午', '上').replace('下午', '下').replace('晚上', '晚')
 
 // 部分課程時間尚未確定（courseTime / sessions 為 "N/A"），無法排入課表也無法比對時間
-export const isValidCourseDetail = (detail) =>
+export const isValidCourseDetail = (detail: CourseDetail): detail is ValidCourseDetail =>
   typeof detail.courseTime === 'number' && Array.isArray(detail.sessions)
 
 // 整理一門課的上課時段：同一天、同教室、同單雙週的節次合併後，再切成連續的區段。
 // 例如資料裡分開列的「週一 10~12」與「週一 13」會合併成一段「週一 10~13」。
-// 回傳 [{ courseTime, time_category, place, sessions }]，sessions 為連續節次；時間未定的資料會被略過
-export const getTimeSegments = (course) => {
-  const groups = new Map()
+// 回傳的每一段 sessions 為連續節次；時間未定的資料會被略過
+export const getTimeSegments = (course: Course): ValidCourseDetail[] => {
+  const groups = new Map<string, { detail: ValidCourseDetail; sessions: Set<number> }>()
   for (const detail of course.course_detail || []) {
     if (!isValidCourseDetail(detail)) continue
     const key = `${detail.courseTime}|${detail.time_category}|${detail.place}`
-    if (!groups.has(key)) groups.set(key, { ...detail, sessions: new Set() })
-    for (const session of detail.sessions) groups.get(key).sessions.add(session)
+    const group = groups.get(key) ?? { detail, sessions: new Set<number>() }
+    groups.set(key, group)
+    for (const session of detail.sessions) group.sessions.add(session)
   }
 
-  const segments = []
+  const segments: ValidCourseDetail[] = []
   for (const group of groups.values()) {
     const sorted = [...group.sessions].sort((a, b) => a - b)
-    let run = []
+    let run: number[] = []
     const flush = () => {
-      if (run.length > 0) segments.push({ ...group, sessions: run })
+      if (run.length > 0) segments.push({ ...group.detail, sessions: run })
       run = []
     }
     for (const session of sorted) {
@@ -61,10 +64,11 @@ export const getTimeSegments = (course) => {
   return segments.sort((a, b) => a.courseTime - b.courseTime || a.sessions[0] - b.sessions[0])
 }
 
-export const hasAnyValidTime = (course) => (course.course_detail || []).some(isValidCourseDetail)
+export const hasAnyValidTime = (course: Course): boolean =>
+  (course.course_detail || []).some(isValidCourseDetail)
 
 // 課程是否有任何一段時間落在指定時段（例如「週三下午」）
-export const matchesTimeSlot = (course, slot) => {
+export const matchesTimeSlot = (course: Course, slot: string): boolean => {
   const target = timeSlotMapping[slot]
   if (!target) return false
   return (course.course_detail || []).some(
@@ -76,9 +80,10 @@ export const matchesTimeSlot = (course, slot) => {
 }
 
 // 單週(O)與雙週(E)的課在同一時段不會真的撞到；每週(A)則與兩者都衝突
-const isAlternatingWeeks = (a, b) => (a === 'O' && b === 'E') || (a === 'E' && b === 'O')
+export const isAlternatingWeeks = (a: string, b: string): boolean =>
+  (a === 'O' && b === 'E') || (a === 'E' && b === 'O')
 
-export const hasTimeConflict = (courseA, courseB) => {
+export const hasTimeConflict = (courseA: Course, courseB: Course): boolean => {
   for (const detailA of courseA.course_detail || []) {
     if (!isValidCourseDetail(detailA)) continue
     for (const detailB of courseB.course_detail || []) {
@@ -93,7 +98,7 @@ export const hasTimeConflict = (courseA, courseB) => {
 
 // 課表的列：第 1~4 節、中午、第 5~9 節、晚上第 10~13 節。
 // 晚上各節的鐘點是由進修部 18:30~22:10 的上課區間推算的，學校沒有公告逐節時間表。
-export const periods = [
+export const periods: Period[] = [
   { label: '1', start: '08:10', end: '09:00' },
   { label: '2', start: '09:10', end: '10:00' },
   { label: '3', start: '10:10', end: '11:00' },
@@ -112,5 +117,5 @@ export const periods = [
 export const FIRST_EVENING_SESSION = 10
 
 // 節次 -> 課表列（0 起算）。第 1~4 節在中午列之前，第 5 節以後剛好等於節次；超過 13 節的併入最後一列
-export const sessionToRow = (session) =>
+export const sessionToRow = (session: number): number =>
   session <= 4 ? session - 1 : Math.min(session, periods.length - 1)

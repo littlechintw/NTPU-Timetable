@@ -3,6 +3,8 @@
 import { useCourseDataStore } from '@/stores/courseData'
 import { useSelectionStore } from '@/stores/selection'
 import { useUiStore } from '@/stores/ui'
+import type { Course, ToastOptions } from '@/types'
+import { courseName as nameOf } from '@/utils/courseFormat'
 import { hasAnyValidTime, hasTimeConflict } from '@/utils/courseTime'
 import { track } from '@/utils/analytics'
 
@@ -11,13 +13,12 @@ export function useCourseActions() {
   const selection = useSelectionStore()
   const ui = useUiStore()
 
-  const nameOf = (course) => course.title?.ch || course.courseID
   // 手機版找課時看不到課表，加入後提示並提供「看課表」；桌面版課表就在旁邊，只在需要留意時才提示
   const isCompact = () => window.matchMedia('(max-width: 1024px)').matches
-  const viewTimetable = () =>
+  const viewTimetable = (): ToastOptions =>
     isCompact() ? { actionLabel: '看課表', action: () => (ui.mobileTab = 'timetable') } : {}
 
-  function add(course) {
+  function add(course: Course | null) {
     if (!course || selection.isSelected(course.courseID)) return
     const conflicts = selection.courses
       .filter((selected) => hasTimeConflict(course, selected))
@@ -42,7 +43,7 @@ export function useCourseActions() {
     }
   }
 
-  function remove(courseID) {
+  function remove(courseID: string) {
     const snapshot = [...selection.courses]
     const course = snapshot.find((item) => item.courseID === courseID)
     if (!course) return
@@ -57,7 +58,7 @@ export function useCourseActions() {
     })
   }
 
-  function toggle(courseID) {
+  function toggle(courseID: string) {
     if (selection.isSelected(courseID)) remove(courseID)
     else add(courseData.getCourse(courseID))
   }

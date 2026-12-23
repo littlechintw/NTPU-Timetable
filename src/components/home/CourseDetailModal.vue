@@ -1,5 +1,5 @@
 <template>
-  <BaseModal v-if="course" title="課程資訊" @close="$emit('close')">
+  <BaseModal title="課程資訊" @close="$emit('close')">
     <div class="detail-head">
       <h2>{{ course.title?.ch }}</h2>
       <p v-if="course.title?.en" class="detail-en">{{ course.title.en }}</p>
@@ -82,19 +82,23 @@
   </BaseModal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppIcon from '@/components/AppIcon.vue'
 import { computed } from 'vue'
 import BaseModal from './BaseModal.vue'
+import type { Course } from '@/types'
 import { useCourseActions } from '@/composables/courseActions'
 import { useSelectionStore } from '@/stores/selection'
-import { formatCourseTimes, formatTeachers, getCompulsoryForLevel } from '@/utils/courseFormat'
+import {
+  courseName,
+  formatCourseTimes,
+  formatTeachers,
+  getCompulsoryForLevel,
+} from '@/utils/courseFormat'
 import { hasTimeConflict } from '@/utils/courseTime'
 
-const props = defineProps({
-  course: { type: Object, default: null },
-})
-const emit = defineEmits(['close'])
+const props = defineProps<{ course: Course }>()
+const emit = defineEmits<{ close: [] }>()
 
 const selection = useSelectionStore()
 const actions = useCourseActions()
@@ -106,7 +110,7 @@ const conflicts = computed(() =>
     .filter(
       (other) => other.courseID !== props.course.courseID && hasTimeConflict(props.course, other),
     )
-    .map((other) => other.title?.ch || other.courseID),
+    .map(courseName),
 )
 
 const signLimit = computed(() => {
@@ -114,7 +118,7 @@ const signLimit = computed(() => {
   return limit && limit !== '-' ? `（上限 ${limit} 人）` : ''
 })
 
-const compulsoryText = (original) => {
+const compulsoryText = (original: string) => {
   const code = getCompulsoryForLevel(props.course, original)
   return code && code !== 'Error!' ? `（${code}）` : ''
 }
@@ -136,7 +140,7 @@ const courseInfoUrl = computed(() => {
 })
 
 const googleSearchUrl = computed(() => {
-  const query = `北大 ${props.course.title?.ch || ''} ${props.course.teacher?.join(' ') || ''} 評價`
+  const query = `北大 ${props.course.title?.ch || ''} ${formatTeachers(props.course).replaceAll('、', ' ')} 評價`
   return `https://google.com/search?q=${encodeURIComponent(query)}`
 })
 </script>

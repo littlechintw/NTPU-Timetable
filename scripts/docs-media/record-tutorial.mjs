@@ -578,7 +578,8 @@ ffmpeg([
 
 rmSync(WORK, { recursive: true, force: true })
 // 字幕檔（上傳 YouTube 用）：每一段字幕從它開始的時間顯示到下一段開始
-const srtTime = (seconds) => new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23).replace('.', ',')
+const srtTime = (seconds) =>
+  new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23).replace('.', ',')
 const srt = captions
   .map((caption, index) => {
     const end = captions[index + 1]?.start ?? caption.start + caption.duration + 0.5

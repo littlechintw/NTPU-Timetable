@@ -82,59 +82,69 @@
   </BaseModal>
 </template>
 
-<script setup>
-import { track } from '@/utils/analytics'
+<script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import BaseModal from './BaseModal.vue'
 import { useUiStore } from '@/stores/ui'
-import { exportPresets, renderTimetableImage } from '@/utils/exportImage'
-import { storageGet, storageSet } from '@/utils/storage'
+import type { DayColumn, Period, TimetableBlock } from '@/types'
+import { track } from '@/utils/analytics'
+import {
+  exportPresets,
+  isPortraitWallpaper,
+  renderTimetableImage,
+  type ExportAlign,
+  type ExportPreset,
+} from '@/utils/exportImage'
+import { STORAGE_KEYS, storageGet, storageSet } from '@/utils/storage'
 
-const props = defineProps({
-  gridElement: { type: Object, required: true }, // 畫面上的課表格子
-  rowCount: { type: Number, required: true },
-  title: { type: String, required: true },
-  subtitle: { type: String, default: '' },
-})
-defineEmits(['close'])
-
-const PRESET_KEY = 'exportPreset' // 記住上次選的比例
+const props = defineProps<{
+  blocks: TimetableBlock[] // 課表上目前顯示的色塊
+  columns: DayColumn[]
+  rows: Period[]
+  title: string // 課表名稱
+  subtitle: string // 學分摘要
+}>()
+defineEmits<{ close: [] }>()
 
 const ui = useUiStore()
 
-const saved = storageGet(PRESET_KEY)
-const presetID = ref(exportPresets.some((preset) => preset.id === saved) ? saved : 'normal')
-const current = computed(() => exportPresets.find((preset) => preset.id === presetID.value))
-
-const THEME_KEY = 'exportTheme'
-const ALIGN_KEY = 'exportAlign'
-const themeOptions = [
+type Theme = 'light' | 'dark'
+const themeOptions: { id: Theme; label: string; icon: string }[] = [
   { id: 'light', label: '淺色', icon: 'sun' },
   { id: 'dark', label: '深色', icon: 'moon' },
 ]
-const alignOptions = [
+const alignOptions: { id: ExportAlign; label: string; hint: string }[] = [
   { id: 'center', label: '垂直置中', hint: '課表放在畫面正中間' },
   { id: 'lower', label: '避開時鐘', hint: '課表往下放，上方留給鎖定畫面的時鐘' },
 ]
-// 主題預設跟著網站目前的顯示模式，之後記住使用者選的
-const savedTheme = storageGet(THEME_KEY)
-const theme = ref(
-  themeOptions.some((option) => option.id === savedTheme)
+
+// 比例、主題、位置都會記住上次的選擇；主題沒選過時跟著網站目前的顯示模式
+const savedPreset = storageGet(STORAGE_KEYS.exportPreset)
+const presetID = ref(
+  exportPresets.some((preset) => preset.id === savedPreset) ? savedPreset! : 'normal',
+)
+const current = computed<ExportPreset>(
+  () => exportPresets.find((preset) => preset.id === presetID.value) ?? exportPresets[0],
+)
+
+const savedTheme = storageGet(STORAGE_KEYS.exportTheme)
+const theme = ref<Theme>(
+  savedTheme === 'light' || savedTheme === 'dark'
     ? savedTheme
     : document.body.classList.contains('dark-mode')
       ? 'dark'
       : 'light',
 )
-const align = ref(storageGet(ALIGN_KEY) === 'lower' ? 'lower' : 'center')
-// 直式桌布才需要選位置
-const canAlign = computed(
-  () => Boolean(current.value.width) && current.value.height > current.value.width,
+const align = ref<ExportAlign>(
+  storageGet(STORAGE_KEYS.exportAlign) === 'lower' ? 'lower' : 'center',
 )
+// 直式桌布才需要選位置
+const canAlign = computed(() => isPortraitWallpaper(current.value))
 
 const rendering = ref(false)
 const failed = ref(false)
-const blob = ref(null)
+const blob = ref<Blob | null>(null)
 const previewUrl = ref('')
 let renderID = 0
 
@@ -143,8 +153,8 @@ const fileName = computed(
 )
 
 // 選項上的小圖示：依比例畫出外框
-const shapeStyle = (preset) => {
-  const ratio = preset.width ? preset.width / preset.height : 1.35
+const shapeStyle = (preset: ExportPreset) => {
+  const ratio = preset.width && preset.height ? preset.width / preset.height : 1.35
   const height = ratio >= 1 ? 18 : 26
   return { height: `${height}px`, width: `${Math.round(height * ratio)}px` }
 }
@@ -162,17 +172,19 @@ const render = async () => {
   rendering.value = true
   failed.value = false
   try {
-    const canvas = await renderTimetableImage({
-      gridElement: props.gridElement,
-      rowCount: props.rowCount,
+    const canvas = renderTimetableImage({
+      blocks: props.blocks,
+      columns: props.columns,
+      rows: props.rows,
       preset: current.value,
       title: props.title,
       subtitle: props.subtitle,
       dark: theme.value === 'dark',
       align: align.value,
     })
-    const result = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
-    if (id !== renderID) return // 期間又換了比例，這次的結果不用了
+    const result = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+    if (id !== renderID) return // 期間又換了選項，這次的結果不用了
+    if (!result) throw new Error('無法輸出圖片')
     clearPreview()
     blob.value = result
     previewUrl.value = URL.createObjectURL(result)
@@ -196,9 +208,8 @@ const download = () => {
   track('export_download', exportChoice())
 }
 
-const imageFile = () => new File([blob.value], fileName.value, { type: 'image/png' })
 // 手機上可以直接分享或存到相簿（瀏覽器支援分享檔案時才顯示）
-const canShareFile = computed(() => {
+const canShareFile = (() => {
   try {
     return Boolean(
       navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] }),
@@ -206,26 +217,29 @@ const canShareFile = computed(() => {
   } catch {
     return false
   }
-})
+})()
 const shareFile = async () => {
+  if (!blob.value) return
   track('export_share', exportChoice())
   try {
-    await navigator.share({ files: [imageFile()] })
+    await navigator.share({
+      files: [new File([blob.value], fileName.value, { type: 'image/png' })],
+    })
   } catch {
     // 使用者取消分享，不需要處理
   }
 }
 
 watch(presetID, (id) => {
-  storageSet(PRESET_KEY, id)
+  storageSet(STORAGE_KEYS.exportPreset, id)
   render()
 })
 watch(theme, (value) => {
-  storageSet(THEME_KEY, value)
+  storageSet(STORAGE_KEYS.exportTheme, value)
   render()
 })
 watch(align, (value) => {
-  storageSet(ALIGN_KEY, value)
+  storageSet(STORAGE_KEYS.exportAlign, value)
   render()
 })
 onMounted(() => {
@@ -301,33 +315,6 @@ onBeforeUnmount(() => {
 
 .option-group .export-label {
   display: block;
-}
-
-.segmented {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-3);
-}
-
-.segmented button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.35rem 0.8rem;
-  border: none;
-  border-radius: calc(var(--radius-sm) - 2px);
-  background: none;
-  color: var(--text-2);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.segmented button.active {
-  background: var(--surface);
-  color: var(--brand-text);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 .preview {

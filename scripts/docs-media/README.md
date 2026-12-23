@@ -40,4 +40,4 @@ npm run all           # 以上全部
 
 ## 上傳 YouTube 之後
 
-把影片網址填進 `src/config/links.js` 的 `TUTORIAL_VIDEO_URL`，網站「使用說明」視窗就會出現「教學影片」按鈕；`README.md` 和 `docs/USAGE.md` 裡連到 `docs/assets/tutorial.mp4` 的連結也可以一併換成 YouTube 網址。
+把影片網址填進 `src/config/links.ts` 的 `TUTORIAL_VIDEO_URL`，網站「使用說明」視窗就會出現「教學影片」按鈕；`README.md` 和 `docs/USAGE.md` 裡連到 `docs/assets/tutorial.mp4` 的連結也可以一併換成 YouTube 網址。

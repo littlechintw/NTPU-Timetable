@@ -136,7 +136,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppIcon from '@/components/AppIcon.vue'
 import { computed } from 'vue'
 import CourseListItem from './CourseListItem.vue'
@@ -147,7 +147,7 @@ import { useSearchStore } from '@/stores/search'
 import { useSelectionStore } from '@/stores/selection'
 import { useUiStore } from '@/stores/ui'
 
-defineEmits(['open'])
+defineEmits<{ open: [courseID: string] }>()
 
 const courseData = useCourseDataStore()
 const search = useSearchStore()
@@ -158,7 +158,7 @@ const actions = useCourseActions()
 const suggestions = ['通識', '體育', '英文', '程式設計']
 
 // 滑鼠停在搜尋結果上時，在課表上預覽這門課會排在哪裡
-const setPreview = (courseID, inside) => {
+const setPreview = (courseID: string, inside: boolean) => {
   if (inside) ui.previewCourse = courseData.getCourse(courseID)
   else if (ui.previewCourse?.courseID === courseID) ui.previewCourse = null
 }

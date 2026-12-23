@@ -5,14 +5,18 @@
 
 import { GA_MEASUREMENT_ID } from '@/config/links'
 
-const doNotTrack = () => navigator.doNotTrack === '1' || window.doNotTrack === '1'
+type EventParams = Record<string, string | number | boolean>
 
-export const analyticsEnabled = Boolean(GA_MEASUREMENT_ID) && import.meta.env.PROD && !doNotTrack()
+const doNotTrack = (): boolean =>
+  navigator.doNotTrack === '1' || (window as { doNotTrack?: string }).doNotTrack === '1'
 
-let sendEvent = null // 載入完成前先排隊
-const queue = []
+export const analyticsEnabled: boolean =
+  Boolean(GA_MEASUREMENT_ID) && import.meta.env.PROD && !doNotTrack()
 
-export async function initAnalytics() {
+let sendEvent: ((name: string, params: EventParams) => void) | null = null
+const queue: [string, EventParams][] = [] // 載入完成前先排隊
+
+export async function initAnalytics(): Promise<void> {
   if (!analyticsEnabled) return
   try {
     const { configure, event, pageview } = await import('vue-gtag')
@@ -22,7 +26,7 @@ export async function initAnalytics() {
       page_path: window.location.pathname,
       page_location: window.location.origin + window.location.pathname,
     })
-    sendEvent = event
+    sendEvent = (name, params) => event(name, params)
     queue.splice(0).forEach(([name, params]) => event(name, params))
   } catch (error) {
     console.warn('使用統計載入失敗（不影響使用）:', error)
@@ -30,7 +34,7 @@ export async function initAnalytics() {
 }
 
 // 記錄一個操作。name 用 snake_case；params 只放分類或數字
-export function track(name, params = {}) {
+export function track(name: string, params: EventParams = {}): void {
   if (!analyticsEnabled) return
   try {
     if (sendEvent) sendEvent(name, params)
@@ -41,5 +45,5 @@ export function track(name, params = {}) {
 }
 
 // 把數量分成幾級，避免送出太細的數字
-export const bucket = (count) =>
+export const bucket = (count: number): string =>
   count === 0 ? '0' : count <= 5 ? '1-5' : count <= 20 ? '6-20' : count <= 100 ? '21-100' : '100+'

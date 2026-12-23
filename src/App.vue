@@ -29,7 +29,7 @@
       </div>
     </nav>
 
-    <RouterView />
+    <HomeView />
 
     <footer class="app-footer">
       <p>
@@ -47,15 +47,15 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { analyticsEnabled, track } from '@/utils/analytics'
 import AppIcon from '@/components/AppIcon.vue'
-import { RouterView } from 'vue-router'
 import { onMounted, ref } from 'vue'
 import ToastHost from '@/components/ToastHost.vue'
+import HomeView from '@/views/HomeView.vue'
 import { useUiStore } from '@/stores/ui'
 import { semesterLabel } from '@/utils/courseFormat'
-import { storageGet, storageSet } from '@/utils/storage'
+import { STORAGE_KEYS, storageGet, storageSet } from '@/utils/storage'
 
 const ui = useUiStore()
 
@@ -68,7 +68,7 @@ const loadSemesterInfo = async () => {
   try {
     const response = await fetch('/config.json')
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const config = await response.json()
+    const config = (await response.json()) as { year: string; semester: string }
     semesterInfo.value = `${config.year} 學年 ${semesterLabel(config.semester)}`
   } catch (error) {
     console.error('載入學期資訊時發生錯誤:', error)
@@ -82,14 +82,14 @@ const applyTheme = () => {
 
 const toggleDarkMode = () => {
   isDarkMode.value = !isDarkMode.value
-  storageSet('darkMode', isDarkMode.value.toString())
+  storageSet(STORAGE_KEYS.darkMode, isDarkMode.value.toString())
   track('theme_toggle', { theme: isDarkMode.value ? 'dark' : 'light' })
   applyTheme()
 }
 
 onMounted(() => {
   // 沒有手動切換過時，依系統偏好決定
-  const saved = storageGet('darkMode')
+  const saved = storageGet(STORAGE_KEYS.darkMode)
   isDarkMode.value = saved
     ? saved === 'true'
     : window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -99,8 +99,10 @@ onMounted(() => {
 </script>
 
 <style>
-/* 全站色彩與尺寸都用變數定義，深色模式只需要換掉變數的值 */
-:root {
+/* 全站色彩與尺寸都用變數定義，深色模式只需要換掉變數的值。
+   .theme-light／.theme-dark 讓單一元素不受網站目前的模式影響（匯出圖片時用來讀取另一種主題的顏色） */
+:root,
+.theme-light {
   --brand-1: #6c63d6;
   --brand-2: #4a3b8c;
   --brand-text: #4a3b8c;
@@ -153,7 +155,8 @@ onMounted(() => {
   --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.18);
 }
 
-body.dark-mode {
+body.dark-mode,
+.theme-dark {
   --brand-1: #6f65dd;
   --brand-text: #cdc7f5;
   --brand-tint: rgba(130, 121, 234, 0.14);

@@ -15,14 +15,11 @@
   ></svg>
 </template>
 
-<script setup>
+<script setup lang="ts">
 // 全站共用的線條圖示（取代 emoji，各平台看起來才會一致）
-defineProps({
-  name: { type: String, required: true },
-  size: { type: [Number, String], default: 16 },
-})
+withDefaults(defineProps<{ name: string; size?: number | string }>(), { size: 16 })
 
-const ICONS = {
+const ICONS: Record<string, string> = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   sliders:
     '<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/>',

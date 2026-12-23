@@ -1,26 +1,32 @@
 // 由已選課程建立課表上的色塊資料（純函式）
 
-import { FIRST_EVENING_SESSION, getTimeSegments, sessionToRow } from './courseTime.js'
-import { courseKind, hasPlace } from './courseFormat.js'
+import type { Course, DayColumn, TimetableBlock, TimetableLayout } from '@/types'
+import {
+  FIRST_EVENING_SESSION,
+  getTimeSegments,
+  isAlternatingWeeks,
+  sessionToRow,
+} from './courseTime'
+import { courseKind, hasPlace } from './courseFormat'
 
 // 星期的顯示順序：週一～週五，週末（六、日）只在需要時顯示
-export const weekdayColumns = [
+export const weekdayColumns: DayColumn[] = [
   { day: 1, label: '一' },
   { day: 2, label: '二' },
   { day: 3, label: '三' },
   { day: 4, label: '四' },
   { day: 5, label: '五' },
 ]
-export const weekendColumns = [
+export const weekendColumns: DayColumn[] = [
   { day: 6, label: '六' },
   { day: 7, label: '日' },
 ]
 
-const isAlternatingWeeks = (a, b) => (a === 'O' && b === 'E') || (a === 'E' && b === 'O')
-const overlaps = (a, b) => a.day === b.day && a.rowStart <= b.rowEnd && b.rowStart <= a.rowEnd
+const overlaps = (a: TimetableBlock, b: TimetableBlock): boolean =>
+  a.day === b.day && a.rowStart <= b.rowEnd && b.rowStart <= a.rowEnd
 
 // 一門課 -> 多個色塊（每段連續上課時間一塊）
-const courseToBlocks = (course, preview) => {
+const courseToBlocks = (course: Course, preview: boolean): TimetableBlock[] => {
   const kind = courseKind(course)
   return getTimeSegments(course).map((segment) => {
     const first = segment.sessions[0]
@@ -46,12 +52,12 @@ const courseToBlocks = (course, preview) => {
 }
 
 // 同一天時間重疊的色塊並排顯示：把互相重疊的色塊分成一群，群內依序排進不重疊的欄
-const assignLanes = (dayBlocks) => {
+const assignLanes = (dayBlocks: TimetableBlock[]): void => {
   const sorted = [...dayBlocks].sort((a, b) => a.rowStart - b.rowStart || b.rowEnd - a.rowEnd)
-  let cluster = []
+  let cluster: TimetableBlock[] = []
   let clusterEnd = -1
   const flush = () => {
-    const laneEnds = []
+    const laneEnds: number[] = []
     for (const block of cluster) {
       let lane = laneEnds.findIndex((end) => end < block.rowStart)
       if (lane === -1) lane = laneEnds.length
@@ -70,8 +76,11 @@ const assignLanes = (dayBlocks) => {
 }
 
 // courses：已選課程；previewCourse：滑鼠停在搜尋結果上時預覽的課程（可為 null）
-// 回傳 { blocks, hasWeekend, hasEvening }；色塊顏色由課程類別（block.kind）決定，樣式在 TimetableGrid
-export const buildTimetableBlocks = (courses, previewCourse = null) => {
+// 色塊顏色由課程類別（block.kind）決定，樣式在 TimetableGrid
+export const buildTimetableBlocks = (
+  courses: Course[],
+  previewCourse: Course | null = null,
+): TimetableLayout => {
   const blocks = courses.flatMap((course) => courseToBlocks(course, false))
   if (previewCourse && !courses.some((course) => course.courseID === previewCourse.courseID)) {
     blocks.push(...courseToBlocks(previewCourse, true))

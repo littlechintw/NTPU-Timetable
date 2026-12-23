@@ -43,12 +43,12 @@
   </BaseModal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppIcon from '@/components/AppIcon.vue'
 import BaseModal from './BaseModal.vue'
 import { MANUAL_PDF_URL, SUPPORT_EMAIL, TUTORIAL_VIDEO_URL, USAGE_DOC_URL } from '@/config/links'
 
-defineEmits(['close'])
+defineEmits<{ close: [] }>()
 
 const steps = [
   {

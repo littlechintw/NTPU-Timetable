@@ -15,7 +15,7 @@
           <input
             ref="renameInput"
             v-model="editingName"
-            class="name-input"
+            class="text-input"
             :maxlength="MAX_NAME_LENGTH"
             aria-label="課表名稱"
             @keyup.esc.stop="editingID = null"
@@ -56,6 +56,33 @@
       </li>
     </ul>
 
+    <template v-if="selection.archives.length > 0">
+      <h3 class="archive-title">過去學期</h3>
+      <p class="intro">換學期時，上學期排的課會移到這裡保留，只能查看。</p>
+      <ul class="timetable-list">
+        <li v-for="archive in selection.archives" :key="archive.id" class="timetable-row">
+          <button class="pick-btn" data-tour="archive-view" @click="$emit('view-archive', archive)">
+            <AppIcon name="calendar" :size="17" class="archive-icon" />
+            <span class="pick-text">
+              <span class="pick-name">{{ archive.name }}</span>
+              <span class="pick-meta">
+                {{ termLabel(archive) }} · {{ archive.courses.length }} 門課 ·
+                {{ creditsOf(archive) }} 學分
+              </span>
+            </span>
+          </button>
+          <button
+            class="icon-btn danger"
+            :aria-label="`刪除 ${archive.name}（${termLabel(archive)}）`"
+            title="刪除這份過去的課表"
+            @click="removeArchive(archive)"
+          >
+            <AppIcon name="trash" :size="15" />
+          </button>
+        </li>
+      </ul>
+    </template>
+
     <template #footer>
       <button class="btn btn-outline" @click="duplicate">
         <AppIcon name="copy" :size="14" /> 複製目前這份
@@ -67,54 +94,67 @@
   </BaseModal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import BaseModal from './BaseModal.vue'
 import { MAX_NAME_LENGTH, useSelectionStore } from '@/stores/selection'
 import { track } from '@/utils/analytics'
+import type { ArchivedTimetable, Course, Timetable } from '@/types'
+import { termLabel } from '@/utils/courseFormat'
 import { useUiStore } from '@/stores/ui'
 
-const emit = defineEmits(['close'])
+const emit = defineEmits<{ close: []; 'view-archive': [archive: ArchivedTimetable] }>()
 
 const selection = useSelectionStore()
 const ui = useUiStore()
 
-const editingID = ref(null)
+const editingID = ref<string | null>(null)
 const editingName = ref('')
-const renameInput = ref(null)
+const renameInput = ref<HTMLInputElement[] | null>(null) // v-for 裡的 ref 會是陣列
 
-const creditsOf = (timetable) =>
-  timetable.courses.reduce((sum, course) => sum + (parseInt(course.credit) || 0), 0)
+const creditsOf = (timetable: { courses: Course[] }) =>
+  timetable.courses.reduce((sum, course) => sum + (parseInt(course.credit ?? '') || 0), 0)
 
-const pick = (id) => {
+const pick = (id: string) => {
   if (id !== selection.activeID) track('timetable_switch', { count: selection.timetables.length })
   selection.switchTimetable(id)
   emit('close')
 }
 
-const startRename = async (timetable) => {
+const startRename = async (timetable: Timetable) => {
   editingID.value = timetable.id
   editingName.value = timetable.name
   await nextTick()
-  const input = Array.isArray(renameInput.value) ? renameInput.value[0] : renameInput.value
+  const input = renameInput.value?.[0]
   input?.focus()
   input?.select()
 }
 
 const saveName = () => {
-  if (!selection.renameTimetable(editingID.value, editingName.value)) return
+  if (!editingID.value || !selection.renameTimetable(editingID.value, editingName.value)) return
   editingID.value = null
   track('timetable_rename')
 }
 
-const remove = (timetable) => {
+const remove = (timetable: Timetable) => {
   const removed = selection.deleteTimetable(timetable.id)
   if (!removed) return
   track('timetable_delete')
   ui.showToast(`已刪除「${timetable.name}」`, {
     actionLabel: '復原',
     action: () => selection.restoreTimetable(removed),
+    duration: 8000,
+  })
+}
+
+const removeArchive = (archive: ArchivedTimetable) => {
+  const removed = selection.deleteArchive(archive.id)
+  if (!removed) return
+  track('archive_delete')
+  ui.showToast(`已刪除「${archive.name}」（${termLabel(archive)}）`, {
+    actionLabel: '復原',
+    action: () => selection.restoreArchive(removed),
     duration: 8000,
   })
 }
@@ -142,6 +182,16 @@ const duplicate = () => {
   margin-top: 0.85rem;
   display: grid;
   gap: 0.45rem;
+}
+
+.archive-title {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.archive-icon {
+  flex-shrink: 0;
+  color: var(--text-3);
 }
 
 .timetable-row {
@@ -237,20 +287,5 @@ const duplicate = () => {
   display: flex;
   gap: 0.4rem;
   padding: 0.3rem 0.2rem 0.3rem 0.6rem;
-}
-
-.name-input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.4rem 0.6rem;
-  border: 1.5px solid var(--brand-1);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  font-size: 1rem;
-}
-
-.name-input:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--brand-ring);
 }
 </style>
