@@ -1,7 +1,7 @@
 {
-    "start_time": "2026-12-18 16:06:08",
-    "end_time": "2026-12-18 16:06:32",
-    "total_courses": 2042,
+    "start_time": "2026-12-23 18:49:00",
+    "end_time": "2026-12-23 18:49:24",
+    "total_courses": 2048,
     "failed_weeks": [],
     "data": [
         {
@@ -220,7 +220,8 @@
                         11
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週一10~11\t臺北校區戶外籃排球場"
+                    "original": "每週一10~11\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "是",
@@ -272,7 +273,8 @@
                         13
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週一12~13\t臺北校區戶外籃排球場"
+                    "original": "每週一12~13\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "是",
@@ -1093,18 +1095,6 @@
                     "original": "通訊系統實作學分學程"
                 },
                 {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "嵌入式系統學分學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "晶片系統學士學分學程"
-                },
-                {
                     "grade": "1",
                     "class": "",
                     "category": "電機系",
@@ -1112,8 +1102,6 @@
                 }
             ],
             "compulsory": [
-                "必",
-                "必",
                 "必",
                 "必"
             ],
@@ -2757,7 +2745,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "0"
+            "max_people": "40"
         },
         {
             "year": "115",
@@ -3151,51 +3139,6 @@
             "sign": "否",
             "sign_people": "-",
             "max_people": "40"
-        },
-        {
-            "year": "115",
-            "semester": "2",
-            "courseID": "U1064",
-            "department": "外語系",
-            "department_level": [
-                {
-                    "grade": "1",
-                    "class": "",
-                    "category": "外語系",
-                    "original": "外語系1"
-                }
-            ],
-            "compulsory": [
-                "必"
-            ],
-            "title": {
-                "ch": "英語段落寫作",
-                "en": "English Paragraph Writing",
-                "limit": false,
-                "other": " "
-            },
-            "teacher": [
-                "藍蕾"
-            ],
-            "category": "全",
-            "credit": "2",
-            "hours": "2",
-            "language": "中文",
-            "course_detail": [
-                {
-                    "courseTime": 1,
-                    "time_category": "A",
-                    "sessions": [
-                        7,
-                        8
-                    ],
-                    "place": "文3F11_L",
-                    "original": "每週一7~8\t文3F11_L"
-                }
-            ],
-            "sign": "否",
-            "sign_people": "-",
-            "max_people": "17"
         },
         {
             "year": "115",
@@ -3958,7 +3901,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "0"
+            "max_people": "40"
         },
         {
             "year": "115",
@@ -4171,8 +4114,8 @@
                         3,
                         4
                     ],
-                    "place": "文3F10_L",
-                    "original": "每週一3~4\t文3F10_L"
+                    "place": "文4F05_L",
+                    "original": "每週一3~4\t文4F05_L"
                 }
             ],
             "sign": "否",
@@ -5533,8 +5476,8 @@
                         5,
                         6
                     ],
-                    "place": "法2F27",
-                    "original": "每週一5~6\t法2F27"
+                    "place": "法2F03",
+                    "original": "每週一5~6\t法2F03"
                 }
             ],
             "sign": "否",
@@ -7983,9 +7926,13 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一6~8"
+                    "sessions": [
+                        6,
+                        7,
+                        8
+                    ],
+                    "place": "法2F01",
+                    "original": "每週一6~8\t法2F01"
                 }
             ],
             "sign": "否",
@@ -8214,7 +8161,8 @@
                         4
                     ],
                     "place": "公1F20",
-                    "original": "每週一2~4\t公1F20"
+                    "original": "每週一2~4\t公1F20",
+                    "place2": "公2F35_互動"
                 }
             ],
             "sign": "是",
@@ -10712,7 +10660,8 @@
                         9
                     ],
                     "place": "公1F27",
-                    "original": "每週一7~9\t公1F27"
+                    "original": "每週一7~9\t公1F27",
+                    "place2": "公1F21"
                 }
             ],
             "sign": "否",
@@ -10836,7 +10785,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "98"
+            "max_people": "94"
         },
         {
             "year": "115",
@@ -11656,9 +11605,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F18",
+                    "original": "每週一7~8\t法2F18"
                 }
             ],
             "sign": "否",
@@ -11997,9 +11949,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法4F14",
+                    "original": "每週一5~6\t法4F14"
                 }
             ],
             "sign": "否",
@@ -12250,9 +12205,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F13",
+                    "original": "每週一7~8\t法2F13"
                 }
             ],
             "sign": "否",
@@ -12320,9 +12278,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F28",
+                    "original": "每週一5~6\t法2F28"
                 }
             ],
             "sign": "否",
@@ -12373,8 +12334,8 @@
                         5,
                         6
                     ],
-                    "place": "法2F27",
-                    "original": "每週一5~6\t法2F27"
+                    "place": "法2F03",
+                    "original": "每週一5~6\t法2F03"
                 }
             ],
             "sign": "否",
@@ -13864,9 +13825,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F28",
+                    "original": "每週一5~6\t法2F28"
                 }
             ],
             "sign": "否",
@@ -14224,6 +14188,65 @@
             "sign": "否",
             "sign_people": "-",
             "max_people": "85"
+        },
+        {
+            "year": "115",
+            "semester": "2",
+            "courseID": "U2106",
+            "department": "智慧永續",
+            "department_level": [
+                {
+                    "grade": "2",
+                    "class": "",
+                    "category": "智慧永續",
+                    "original": "智慧永續2"
+                },
+                {
+                    "grade": "3",
+                    "class": "",
+                    "category": "智慧永續",
+                    "original": "智慧永續3"
+                },
+                {
+                    "grade": "4",
+                    "class": "",
+                    "category": "智慧永續",
+                    "original": "智慧永續4"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "智慧城市發展策略",
+                "en": "Development Strategy for Smart City",
+                "limit": false,
+                "other": "115.12.23系所通知：本課程新開。"
+            },
+            "teacher": [
+                "******"
+            ],
+            "category": "半",
+            "credit": "2",
+            "hours": "2",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 1,
+                    "time_category": "A",
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "社205",
+                    "original": "每週一5~6\t社205"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "30"
         },
         {
             "year": "115",
@@ -14805,9 +14828,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F13",
+                    "original": "每週一7~8\t法2F13"
                 }
             ],
             "sign": "否",
@@ -14898,9 +14924,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F16",
+                    "original": "每週一3~4\t法2F16"
                 }
             ],
             "sign": "否",
@@ -15039,7 +15068,8 @@
                         6
                     ],
                     "place": "公1F20",
-                    "original": "每週一5~6\t公1F20"
+                    "original": "每週一5~6\t公1F20",
+                    "place2": "公8F23_製圖室"
                 }
             ],
             "sign": "否",
@@ -15327,7 +15357,8 @@
                         6
                     ],
                     "place": "公1F21",
-                    "original": "每週一5~6\t公1F21"
+                    "original": "每週一5~6\t公1F21",
+                    "place2": "公8F23_製圖室"
                 }
             ],
             "sign": "否",
@@ -15736,10 +15767,10 @@
                 "ch": "華語（三）",
                 "en": "Mandarin (3)",
                 "limit": true,
-                "other": "Please make sure to select both Mandarin(3) & Mandarin(4) as a package. The course is a 36-hours intensive course (Feb. 22 - Apr. 14, 2027). Class times are Mondays 13:10-15:00 & Wednesdays 13:10-15:00.請與華語(四)同一教室"
+                "other": "Please make sure to select both Mandarin(3) & Mandarin(4) as a package. The course is a 36-hours intensive course (Feb. 22 - Apr. 14, 2027). Class times are Mondays 15:10-17:00 & Wednesdays 13:10-15:00.請與華語(四)同一教室"
             },
             "teacher": [
-                "******"
+                "高愷婷"
             ],
             "category": "半",
             "credit": "2",
@@ -15750,11 +15781,11 @@
                     "courseTime": 1,
                     "time_category": "A",
                     "sessions": [
-                        5,
-                        6
+                        7,
+                        8
                     ],
-                    "place": "社102",
-                    "original": "每週一5~6\t社102"
+                    "place": "社101",
+                    "original": "每週一7~8\t社101"
                 }
             ],
             "sign": "是",
@@ -17886,7 +17917,8 @@
                         7
                     ],
                     "place": "電4F08",
-                    "original": "每週一5~7\t電4F08"
+                    "original": "每週一5~7\t電4F08",
+                    "place2": "電2F03"
                 }
             ],
             "sign": "是",
@@ -20171,8 +20203,8 @@
                         11,
                         12
                     ],
-                    "place": "N/A",
-                    "original": "每週一10~12"
+                    "place": "709",
+                    "original": "每週一10~12\t709"
                 }
             ],
             "sign": "否",
@@ -21174,73 +21206,6 @@
         {
             "year": "115",
             "semester": "2",
-            "courseID": "U1002",
-            "department": "資工系",
-            "department_level": [
-                {
-                    "grade": "1",
-                    "class": "",
-                    "category": "AI聯盟",
-                    "original": "AI聯盟1"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "人工智慧探索應用學分學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "人工智慧工業應用學分學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "人工智慧視覺技術學分學程"
-                }
-            ],
-            "compulsory": [
-                "選",
-                "選",
-                "選",
-                "選"
-            ],
-            "title": {
-                "ch": "機器導航與探索",
-                "en": "Robotic Navigation and Exploration",
-                "limit": false,
-                "other": "衛星課程(本校協同教師：楊致芳)。主導：清華大學/胡敏君老師/每週一10-12節(18:30-21:20)。遠距上課位置:https://www.youtube.com/@NTHURNE-l9v。本課程不接受期中退選，請謹慎評估可投入的時間再選課。建議學生需已修過Python程式設計、影像處理、深度學習相關課程，學生須自備具GPU顯卡之電腦。"
-            },
-            "teacher": [
-                "楊致芳"
-            ],
-            "category": "半",
-            "credit": "3",
-            "hours": "3",
-            "language": "中文",
-            "course_detail": [
-                {
-                    "courseTime": 1,
-                    "time_category": "A",
-                    "sessions": [
-                        10,
-                        11,
-                        12
-                    ],
-                    "place": "電2F07",
-                    "original": "每週一10~12\t電2F07"
-                }
-            ],
-            "sign": "否",
-            "sign_people": "-",
-            "max_people": "0"
-        },
-        {
-            "year": "115",
-            "semester": "2",
             "courseID": "U2011",
             "department": "歷史系",
             "department_level": [
@@ -21278,6 +21243,12 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "微學程",
+                    "original": "跨文化與國際移動學士微學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
                     "original": "歷史實踐與文化資產學士微學程"
                 },
                 {
@@ -21288,6 +21259,7 @@
                 }
             ],
             "compulsory": [
+                "選",
                 "選",
                 "選",
                 "選",
@@ -21684,16 +21656,9 @@
                     "class": "",
                     "category": "歷史系",
                     "original": "歷史系4"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "文化與溝通外語授課學士學分學程"
                 }
             ],
             "compulsory": [
-                "選",
                 "選",
                 "選",
                 "選"
@@ -22807,6 +22772,73 @@
         {
             "year": "115",
             "semester": "2",
+            "courseID": "U3163",
+            "department": "資工系",
+            "department_level": [
+                {
+                    "grade": "3",
+                    "class": "",
+                    "category": "AI聯盟",
+                    "original": "AI聯盟3"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "人工智慧探索應用學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "人工智慧工業應用學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "人工智慧視覺技術學分學程"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選",
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "機器導航與探索",
+                "en": "Robotic Navigation and Exploration",
+                "limit": true,
+                "other": "衛星課程(本校協同教師：楊致芳)。主導：清華大學/胡敏君老師/每週一10-12節(18:30-21:20)。遠距上課位置:https://www.youtube.com/@NTHURNE-l9v。本課程不接受期中退選，請謹慎評估可投入的時間再選課。建議學生需已修過Python程式設計、影像處理、深度學習相關課程，學生須自備具GPU顯卡之電腦。"
+            },
+            "teacher": [
+                "楊致芳"
+            ],
+            "category": "半",
+            "credit": "3",
+            "hours": "3",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 1,
+                    "time_category": "A",
+                    "sessions": [
+                        10,
+                        11,
+                        12
+                    ],
+                    "place": "電2F07",
+                    "original": "每週一10~12\t電2F07"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "0"
+        },
+        {
+            "year": "115",
+            "semester": "2",
             "courseID": "U3260",
             "department": "通訊系",
             "department_level": [
@@ -22947,12 +22979,6 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "學分學程",
-                    "original": "晶片系統學士學分學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
                     "original": "數位多媒體學士學分學程"
                 },
                 {
@@ -22969,7 +22995,6 @@
                 }
             ],
             "compulsory": [
-                "選",
                 "選",
                 "選",
                 "選",
@@ -22998,7 +23023,8 @@
                         7
                     ],
                     "place": "電4F08",
-                    "original": "每週一5~7\t電4F08"
+                    "original": "每週一5~7\t電4F08",
+                    "place2": "電2F03"
                 }
             ],
             "sign": "是",
@@ -23561,6 +23587,12 @@
             "department": "通訊系",
             "department_level": [
                 {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "ESP專業英文學士學分學程"
+                },
+                {
                     "grade": "1",
                     "class": "",
                     "category": "電資博",
@@ -23589,9 +23621,17 @@
                     "class": "",
                     "category": "通訊系",
                     "original": "通訊系4"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "ESP專業英文學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選",
                 "選",
                 "選",
@@ -23762,6 +23802,12 @@
                 {
                     "grade": "N/A",
                     "class": "N/A",
+                    "category": "學分學程",
+                    "original": "日本研究學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
                     "category": "N/A",
                     "original": "職涯探索及創新創業學程"
                 },
@@ -23770,9 +23816,17 @@
                     "class": "N/A",
                     "category": "微學程",
                     "original": "職涯探索及創新創業微學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "日本研究微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選",
                 "選",
                 "選",
@@ -24142,8 +24196,8 @@
                 "other": "Recommended for students with CEFR C1 level."
             },
             "teacher": [
-                "******",
-                "******"
+                "蘇嘉駿",
+                "蘇嘉駿"
             ],
             "category": "半",
             "credit": "4",
@@ -24153,9 +24207,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "文4F07",
+                    "original": "每週一7~8\t文4F07"
                 },
                 {
                     "courseTime": 3,
@@ -24462,9 +24519,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一1~2"
+                    "sessions": [
+                        1,
+                        2
+                    ],
+                    "place": "文2F09",
+                    "original": "每週一1~2\t文2F09"
                 },
                 {
                     "courseTime": 2,
@@ -25569,8 +25629,8 @@
                         7,
                         8
                     ],
-                    "place": "社205",
-                    "original": "每週一7~8\t社205"
+                    "place": "社114_互動",
+                    "original": "每週一7~8\t社114_互動"
                 }
             ],
             "sign": "否",
@@ -26238,8 +26298,8 @@
                         5,
                         6
                     ],
-                    "place": "社205",
-                    "original": "每週一5~6\t社205"
+                    "place": "社114_互動",
+                    "original": "每週一5~6\t社114_互動"
                 }
             ],
             "sign": "否",
@@ -26355,7 +26415,8 @@
                         4
                     ],
                     "place": "法2F13",
-                    "original": "每週一3~4\t法2F13"
+                    "original": "每週一3~4\t法2F13",
+                    "place2": "社203"
                 }
             ],
             "sign": "否",
@@ -26759,7 +26820,8 @@
                         6
                     ],
                     "place": "法2F13",
-                    "original": "每週一5~6\t法2F13"
+                    "original": "每週一5~6\t法2F13",
+                    "place2": "社203"
                 }
             ],
             "sign": "否",
@@ -27490,7 +27552,8 @@
                         13
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週二12~13\t臺北校區戶外籃排球場"
+                    "original": "每週二12~13\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "否",
@@ -30125,6 +30188,51 @@
         {
             "year": "115",
             "semester": "2",
+            "courseID": "U1064",
+            "department": "外語系",
+            "department_level": [
+                {
+                    "grade": "1",
+                    "class": "",
+                    "category": "外語系",
+                    "original": "外語系1"
+                }
+            ],
+            "compulsory": [
+                "必"
+            ],
+            "title": {
+                "ch": "英語段落寫作",
+                "en": "English Paragraph Writing",
+                "limit": false,
+                "other": " "
+            },
+            "teacher": [
+                "藍蕾"
+            ],
+            "category": "全",
+            "credit": "2",
+            "hours": "2",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 2,
+                    "time_category": "A",
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "文3F12_L",
+                    "original": "每週二7~8\t文3F12_L"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "17"
+        },
+        {
+            "year": "115",
+            "semester": "2",
             "courseID": "U1068",
             "department": "外語系",
             "department_level": [
@@ -30287,7 +30395,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "54"
+            "max_people": "60"
         },
         {
             "year": "115",
@@ -30603,7 +30711,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "64"
+            "max_people": "62"
         },
         {
             "year": "115",
@@ -31020,7 +31128,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "54"
+            "max_people": "53"
         },
         {
             "year": "115",
@@ -32349,7 +32457,8 @@
                         4
                     ],
                     "place": "公1F15",
-                    "original": "每週二3~4\t公1F15"
+                    "original": "每週二3~4\t公1F15",
+                    "place2": "公4F34_GIS"
                 }
             ],
             "sign": "否",
@@ -32429,7 +32538,8 @@
                         8
                     ],
                     "place": "公1F16",
-                    "original": "每週二7~8\t公1F16"
+                    "original": "每週二7~8\t公1F16",
+                    "place2": "公5F32"
                 }
             ],
             "sign": "否",
@@ -32589,7 +32699,8 @@
                         8
                     ],
                     "place": "公5F32",
-                    "original": "每週二7~8\t公5F32"
+                    "original": "每週二7~8\t公5F32",
+                    "place2": "公5F32"
                 }
             ],
             "sign": "否",
@@ -34917,7 +35028,8 @@
                         7
                     ],
                     "place": "公1F15",
-                    "original": "每週二5~7\t公1F15"
+                    "original": "每週二5~7\t公1F15",
+                    "place2": "公2F34"
                 }
             ],
             "sign": "是",
@@ -35172,6 +35284,66 @@
             "sign": "否",
             "sign_people": "-",
             "max_people": "51"
+        },
+        {
+            "year": "115",
+            "semester": "2",
+            "courseID": "U1171",
+            "department": "智慧永續",
+            "department_level": [
+                {
+                    "grade": "1",
+                    "class": "",
+                    "category": "智慧永續",
+                    "original": "智慧永續1"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "環境、社會與企業治理學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "環境、社會與企業治理學士微學程"
+                }
+            ],
+            "compulsory": [
+                "必",
+                "必",
+                "必"
+            ],
+            "title": {
+                "ch": "治理理論與實務",
+                "en": "Theory and Practice of Governance",
+                "limit": false,
+                "other": "授課教師吳木鑾老師為新進教師"
+            },
+            "teacher": [
+                "吳木鑾"
+            ],
+            "category": "半",
+            "credit": "3",
+            "hours": "3",
+            "language": "英語Predominantly English",
+            "course_detail": [
+                {
+                    "courseTime": 2,
+                    "time_category": "A",
+                    "sessions": [
+                        7,
+                        8,
+                        9
+                    ],
+                    "place": "公1F10",
+                    "original": "每週二7~9\t公1F10"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "30"
         },
         {
             "year": "115",
@@ -36180,12 +36352,6 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "學分學程",
-                    "original": "嵌入式系統學分學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
                     "original": "晶片系統學士學分學程"
                 },
                 {
@@ -36214,7 +36380,6 @@
                 }
             ],
             "compulsory": [
-                "必",
                 "必",
                 "必",
                 "必",
@@ -37239,7 +37404,8 @@
                         7
                     ],
                     "place": "資B1F-04",
-                    "original": "每週二5~7\t資B1F-04"
+                    "original": "每週二5~7\t資B1F-04",
+                    "place2": "社112"
                 }
             ],
             "sign": "否",
@@ -38946,9 +39112,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F02",
+                    "original": "每週二3~4\t法2F02"
                 },
                 {
                     "courseTime": 3,
@@ -39692,9 +39861,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F02",
+                    "original": "每週二3~4\t法2F02"
                 },
                 {
                     "courseTime": 3,
@@ -40211,9 +40383,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F18",
+                    "original": "每週二3~4\t法2F18"
                 }
             ],
             "sign": "否",
@@ -40281,9 +40456,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F17",
+                    "original": "每週二5~6\t法2F17"
                 }
             ],
             "sign": "否",
@@ -40548,12 +40726,6 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "微學程",
-                    "original": "人權與正義學士微學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "微學程",
                     "original": "性別學士微學程"
                 },
                 {
@@ -40570,7 +40742,6 @@
                 }
             ],
             "compulsory": [
-                "選",
                 "選",
                 "選",
                 "選",
@@ -40602,8 +40773,8 @@
                         5,
                         6
                     ],
-                    "place": "法4F14",
-                    "original": "每週二5~6\t法4F14"
+                    "place": "法2F19",
+                    "original": "每週二5~6\t法2F19"
                 }
             ],
             "sign": "否",
@@ -40692,9 +40863,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F18",
+                    "original": "每週二5~6\t法2F18"
                 }
             ],
             "sign": "否",
@@ -40992,7 +41166,7 @@
                 "other": " "
             },
             "teacher": [
-                "******"
+                "紀和均"
             ],
             "category": "半",
             "credit": "2",
@@ -41002,9 +41176,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F27",
+                    "original": "每週二7~8\t法2F27"
                 }
             ],
             "sign": "否",
@@ -41131,9 +41308,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法4F14",
+                    "original": "每週二5~6\t法4F14"
                 }
             ],
             "sign": "否",
@@ -41668,17 +41848,10 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "微學程",
-                    "original": "人權與正義學士微學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "微學程",
                     "original": "刑事犯罪學士微學程"
                 }
             ],
             "compulsory": [
-                "選",
                 "選",
                 "選",
                 "選"
@@ -42386,9 +42559,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F19",
+                    "original": "每週二5~6\t法2F19"
                 }
             ],
             "sign": "否",
@@ -43572,8 +43748,8 @@
                 }
             ],
             "compulsory": [
-                "必",
-                "必",
+                "選",
+                "選",
                 "選",
                 "選",
                 "選",
@@ -43597,9 +43773,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法4F14",
+                    "original": "每週二5~6\t法4F14"
                 }
             ],
             "sign": "否",
@@ -44056,9 +44235,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F27",
+                    "original": "每週二7~8\t法2F27"
                 }
             ],
             "sign": "否",
@@ -44144,6 +44326,58 @@
             "sign": "否",
             "sign_people": "-",
             "max_people": "43"
+        },
+        {
+            "year": "115",
+            "semester": "2",
+            "courseID": "U3169",
+            "department": "智慧永續",
+            "department_level": [
+                {
+                    "grade": "3",
+                    "class": "",
+                    "category": "智慧永續",
+                    "original": "智慧永續3"
+                },
+                {
+                    "grade": "4",
+                    "class": "",
+                    "category": "智慧永續",
+                    "original": "智慧永續4"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "災難管理專題",
+                "en": "Seminar on Disaster Management",
+                "limit": false,
+                "other": "115.12.23通知:本課程新開。"
+            },
+            "teacher": [
+                "******"
+            ],
+            "category": "半",
+            "credit": "2",
+            "hours": "2",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 2,
+                    "time_category": "A",
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "社108",
+                    "original": "每週二5~6\t社108"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "30"
         },
         {
             "year": "115",
@@ -44359,8 +44593,8 @@
                         3,
                         4
                     ],
-                    "place": "文3F10_L",
-                    "original": "每週二3~4\t文3F10_L"
+                    "place": "商2F02",
+                    "original": "每週二3~4\t商2F02"
                 }
             ],
             "sign": "否",
@@ -44612,8 +44846,8 @@
                         3,
                         4
                     ],
-                    "place": "文5F06_L",
-                    "original": "每週二3~4\t文5F06_L"
+                    "place": "商1F05",
+                    "original": "每週二3~4\t商1F05"
                 }
             ],
             "sign": "是",
@@ -44660,9 +44894,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "文2F12",
+                    "original": "每週二7~8\t文2F12"
                 }
             ],
             "sign": "是",
@@ -44713,8 +44950,8 @@
                         3,
                         4
                     ],
-                    "place": "文3F01_L",
-                    "original": "每週二3~4\t文3F01_L"
+                    "place": "文3F10_L",
+                    "original": "每週二3~4\t文3F10_L"
                 }
             ],
             "sign": "是",
@@ -44758,8 +44995,8 @@
                         3,
                         4
                     ],
-                    "place": "文3F10_L",
-                    "original": "每週二3~4\t文3F10_L"
+                    "place": "文5F06_L",
+                    "original": "每週二3~4\t文5F06_L"
                 }
             ],
             "sign": "是",
@@ -45036,8 +45273,8 @@
                         1,
                         2
                     ],
-                    "place": "文5F06_L",
-                    "original": "每週二1~2\t文5F06_L"
+                    "place": "商1F05",
+                    "original": "每週二1~2\t商1F05"
                 }
             ],
             "sign": "是",
@@ -45161,8 +45398,8 @@
                         1,
                         2
                     ],
-                    "place": "文3F10_L",
-                    "original": "每週二1~2\t文3F10_L"
+                    "place": "文5F06_L",
+                    "original": "每週二1~2\t文5F06_L"
                 }
             ],
             "sign": "是",
@@ -45265,8 +45502,8 @@
                         1,
                         2
                     ],
-                    "place": "文3F01_L",
-                    "original": "每週二1~2\t文3F01_L"
+                    "place": "文3F10_L",
+                    "original": "每週二1~2\t文3F10_L"
                 }
             ],
             "sign": "是",
@@ -45306,9 +45543,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "文3F02_L",
+                    "original": "每週二5~6\t文3F02_L"
                 }
             ],
             "sign": "否",
@@ -45411,9 +45651,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "文4F06_互動",
+                    "original": "每週二3~4\t文4F06_互動"
                 }
             ],
             "sign": "是",
@@ -45574,8 +45817,8 @@
                 {
                     "grade": "N/A",
                     "class": "N/A",
-                    "category": "N/A",
-                    "original": "文化與溝通英語授課學士學"
+                    "category": "學分學程",
+                    "original": "文化與溝通外語授課學士學分學程"
                 },
                 {
                     "grade": "N/A",
@@ -46744,9 +46987,23 @@
                     "class": "",
                     "category": "民藝與文資所",
                     "original": "民藝與文資所2"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "歷史實踐與文化資產學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "歷史實踐與文化資產學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選",
                 "選"
             ],
@@ -47395,6 +47652,66 @@
         {
             "year": "115",
             "semester": "2",
+            "courseID": "M5247",
+            "department": "資訊碩",
+            "department_level": [
+                {
+                    "grade": "1",
+                    "class": "",
+                    "category": "資訊碩",
+                    "original": "資訊碩1"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "N/A",
+                    "original": "英語商學碩士學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "N/A",
+                    "original": "電子商務碩士學程"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "網路消費行為專題研討",
+                "en": "Seminar on Internet Consumer Behavior",
+                "limit": false,
+                "other": "115.12.21通知上課時間異動"
+            },
+            "teacher": [
+                "潘令妍"
+            ],
+            "category": "半",
+            "credit": "3",
+            "hours": "3",
+            "language": "英語Predominantly English",
+            "course_detail": [
+                {
+                    "courseTime": 2,
+                    "time_category": "A",
+                    "sessions": [
+                        2,
+                        3,
+                        4
+                    ],
+                    "place": "商3F16",
+                    "original": "每週二2~4\t商3F16"
+                }
+            ],
+            "sign": "是",
+            "sign_people": "1",
+            "max_people": "7"
+        },
+        {
+            "year": "115",
+            "semester": "2",
             "courseID": "M5255",
             "department": "財務金融碩士學位學程",
             "department_level": [
@@ -47499,9 +47816,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "文7F01",
+                    "original": "每週二3~4\t文7F01"
                 }
             ],
             "sign": "否",
@@ -50332,9 +50652,23 @@
                     "class": "",
                     "category": "歷史系",
                     "original": "歷史系4"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "日本研究學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "日本研究微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選",
                 "選",
                 "選"
@@ -51021,7 +51355,8 @@
                         7
                     ],
                     "place": "商2F04",
-                    "original": "每週二5~7\t商2F04"
+                    "original": "每週二5~7\t商2F04",
+                    "place2": "法1F05"
                 }
             ],
             "sign": "是",
@@ -51811,7 +52146,8 @@
                         4
                     ],
                     "place": "公1F10",
-                    "original": "每週二2~4\t公1F10"
+                    "original": "每週二2~4\t公1F10",
+                    "place2": "公1F10"
                 }
             ],
             "sign": "否",
@@ -53087,9 +53423,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一1~2"
+                    "sessions": [
+                        1,
+                        2
+                    ],
+                    "place": "文2F09",
+                    "original": "每週一1~2\t文2F09"
                 },
                 {
                     "courseTime": 2,
@@ -54915,12 +55254,6 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "微學程",
-                    "original": "領隊導遊人才培育學士微學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "微學程",
                     "original": "跨文化與國際移動學士微學程"
                 },
                 {
@@ -54931,7 +55264,6 @@
                 }
             ],
             "compulsory": [
-                "通",
                 "通",
                 "通",
                 "通",
@@ -55607,7 +55939,8 @@
                         11
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週三10~11\t臺北校區戶外籃排球場"
+                    "original": "每週三10~11\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "否",
@@ -55659,7 +55992,8 @@
                         13
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週三12~13\t臺北校區戶外籃排球場"
+                    "original": "每週三12~13\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "否",
@@ -56559,7 +56893,8 @@
                         8
                     ],
                     "place": "公8F23_製圖室",
-                    "original": "每週三7~8\t公8F23_製圖室"
+                    "original": "每週三7~8\t公8F23_製圖室",
+                    "place2": "公1F15"
                 }
             ],
             "sign": "否",
@@ -56701,7 +57036,8 @@
                         8
                     ],
                     "place": "公1F02",
-                    "original": "每週三7~8\t公1F02"
+                    "original": "每週三7~8\t公1F02",
+                    "place2": "公1F12"
                 }
             ],
             "sign": "否",
@@ -58491,7 +58827,8 @@
                         4
                     ],
                     "place": "社B01",
-                    "original": "每週三3~4\t社B01"
+                    "original": "每週三3~4\t社B01",
+                    "place2": "文1F11"
                 }
             ],
             "sign": "否",
@@ -60241,7 +60578,8 @@
                         12
                     ],
                     "place": "512",
-                    "original": "每週三10~12\t512"
+                    "original": "每週三10~12\t512",
+                    "place2": "513"
                 }
             ],
             "sign": "是",
@@ -62064,66 +62402,6 @@
         {
             "year": "115",
             "semester": "2",
-            "courseID": "U1171",
-            "department": "智慧永續",
-            "department_level": [
-                {
-                    "grade": "1",
-                    "class": "",
-                    "category": "智慧永續",
-                    "original": "智慧永續1"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "環境、社會與企業治理學分學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "微學程",
-                    "original": "環境、社會與企業治理學士微學程"
-                }
-            ],
-            "compulsory": [
-                "必",
-                "必",
-                "必"
-            ],
-            "title": {
-                "ch": "治理理論與實務",
-                "en": "Theory and Practice of Governance",
-                "limit": false,
-                "other": "授課教師吳木鑾老師為新進教師"
-            },
-            "teacher": [
-                "******"
-            ],
-            "category": "半",
-            "credit": "3",
-            "hours": "3",
-            "language": "英語Predominantly English",
-            "course_detail": [
-                {
-                    "courseTime": 3,
-                    "time_category": "A",
-                    "sessions": [
-                        2,
-                        3,
-                        4
-                    ],
-                    "place": "公1F21",
-                    "original": "每週三2~4\t公1F21"
-                }
-            ],
-            "sign": "否",
-            "sign_people": "-",
-            "max_people": "30"
-        },
-        {
-            "year": "115",
-            "semester": "2",
             "courseID": "U1174",
             "department": "經濟系",
             "department_level": [
@@ -63032,9 +63310,13 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三7~9"
+                    "sessions": [
+                        7,
+                        8,
+                        9
+                    ],
+                    "place": "商1F09",
+                    "original": "每週三7~9\t商1F09"
                 }
             ],
             "sign": "否",
@@ -63352,9 +63634,16 @@
                     "class": "N/A",
                     "category": "學分學程",
                     "original": "不動產估價師學士學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "租稅規劃學士學分微學程"
                 }
             ],
             "compulsory": [
+                "必",
                 "必",
                 "必",
                 "必",
@@ -63673,9 +63962,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F02",
+                    "original": "每週二3~4\t法2F02"
                 },
                 {
                     "courseTime": 3,
@@ -64552,9 +64844,12 @@
                 {
                     "courseTime": 2,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週二3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F02",
+                    "original": "每週二3~4\t法2F02"
                 },
                 {
                     "courseTime": 3,
@@ -65240,8 +65535,8 @@
                         9,
                         10
                     ],
-                    "place": "N/A",
-                    "original": "每週三9~10"
+                    "place": "法2F13",
+                    "original": "每週三9~10\t法2F13"
                 }
             ],
             "sign": "否",
@@ -65351,9 +65646,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F13",
+                    "original": "每週三3~4\t法2F13"
                 }
             ],
             "sign": "否",
@@ -65404,8 +65702,8 @@
                         10,
                         11
                     ],
-                    "place": "N/A",
-                    "original": "每週三10~11"
+                    "place": "710",
+                    "original": "每週三10~11\t710"
                 }
             ],
             "sign": "否",
@@ -65633,9 +65931,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F15",
+                    "original": "每週三3~4\t法2F15"
                 }
             ],
             "sign": "否",
@@ -65724,9 +66025,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F17",
+                    "original": "每週三7~8\t法2F17"
                 }
             ],
             "sign": "否",
@@ -65787,9 +66091,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F02",
+                    "original": "每週三3~4\t法2F02"
                 }
             ],
             "sign": "否",
@@ -65857,9 +66164,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F27",
+                    "original": "每週三7~8\t法2F27"
                 }
             ],
             "sign": "否",
@@ -65920,9 +66230,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F16",
+                    "original": "每週三3~4\t法2F16"
                 }
             ],
             "sign": "否",
@@ -66088,8 +66401,8 @@
                         7,
                         8
                     ],
-                    "place": "法5F19",
-                    "original": "每週三7~8\t法5F19"
+                    "place": "法5F17",
+                    "original": "每週三7~8\t法5F17"
                 }
             ],
             "sign": "否",
@@ -66178,9 +66491,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F13",
+                    "original": "每週三7~8\t法2F13"
                 }
             ],
             "sign": "否",
@@ -67275,8 +67591,8 @@
                         3,
                         4
                     ],
-                    "place": "文3F01_L",
-                    "original": "每週三3~4\t文3F01_L"
+                    "place": "文4F05_L",
+                    "original": "每週三3~4\t文4F05_L"
                 }
             ],
             "sign": "否",
@@ -67671,55 +67987,6 @@
             "sign": "是",
             "sign_people": "4",
             "max_people": "20"
-        },
-        {
-            "year": "115",
-            "semester": "2",
-            "courseID": "U2106",
-            "department": "中文系",
-            "department_level": [
-                {
-                    "grade": "2",
-                    "class": "",
-                    "category": "中文系",
-                    "original": "中文系2"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "微學程",
-                    "original": "現代文學學士微學程"
-                }
-            ],
-            "compulsory": [
-                "選",
-                "選"
-            ],
-            "title": {
-                "ch": "專家詞（一）",
-                "en": "Tzu Composed by the Masters（I）",
-                "limit": true,
-                "other": " "
-            },
-            "teacher": [
-                "許嘉瑋"
-            ],
-            "category": "半",
-            "credit": "2",
-            "hours": "2",
-            "language": "中文",
-            "course_detail": [
-                {
-                    "courseTime": 3,
-                    "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
-                }
-            ],
-            "sign": "否",
-            "sign_people": "-",
-            "max_people": "30"
         },
         {
             "year": "115",
@@ -68182,9 +68449,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F02",
+                    "original": "每週三3~4\t法2F02"
                 }
             ],
             "sign": "否",
@@ -68457,9 +68727,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F15",
+                    "original": "每週三3~4\t法2F15"
                 }
             ],
             "sign": "否",
@@ -68621,9 +68894,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F16",
+                    "original": "每週三3~4\t法2F16"
                 }
             ],
             "sign": "否",
@@ -68712,9 +68988,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F13",
+                    "original": "每週三3~4\t法2F13"
                 }
             ],
             "sign": "否",
@@ -68810,9 +69089,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "法2F27",
+                    "original": "每週三7~8\t法2F27"
                 }
             ],
             "sign": "否",
@@ -68950,6 +69232,58 @@
             "sign": "是",
             "sign_people": "8",
             "max_people": "40"
+        },
+        {
+            "year": "115",
+            "semester": "2",
+            "courseID": "U3168",
+            "department": "中文系",
+            "department_level": [
+                {
+                    "grade": "3",
+                    "class": "",
+                    "category": "中文系",
+                    "original": "中文系3"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "古典文學學士微學程"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "專家詞（一）",
+                "en": "Tzu Composed by the Masters（I）",
+                "limit": false,
+                "other": " "
+            },
+            "teacher": [
+                "許嘉瑋"
+            ],
+            "category": "半",
+            "credit": "2",
+            "hours": "2",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 3,
+                    "time_category": "A",
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "文4F09",
+                    "original": "每週三3~4\t文4F09"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "30"
         },
         {
             "year": "115",
@@ -69535,11 +69869,18 @@
                 {
                     "grade": "N/A",
                     "class": "N/A",
+                    "category": "學分學程",
+                    "original": "ESP專業英文學士學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
                     "category": "微學程",
                     "original": "ESP專業英文學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
                 "選",
                 "選",
                 "選"
@@ -70095,10 +70436,10 @@
                 "ch": "華語（四）",
                 "en": "Mandarin (4)",
                 "limit": true,
-                "other": "Please make sure to select both Mandarin(1) & Mandarin(2) as a package. The course is a 36-hours intensive course (Apr. 19 - Jun. 9, 2027). Class times are Mondays 13:10-15:00 & Wednesdays 13:10-15:00.請與華語(三)同一教室"
+                "other": "Please make sure to select both Mandarin(1) & Mandarin(2) as a package. The course is a 36-hours intensive course (Apr. 19 - Jun. 9, 2027). Class times are Mondays 15:10-17:00 & Wednesdays 13:10-15:00.請與華語(三)同一教室"
             },
             "teacher": [
-                "******"
+                "高愷婷"
             ],
             "category": "半",
             "credit": "2",
@@ -70112,8 +70453,8 @@
                         5,
                         6
                     ],
-                    "place": "社102",
-                    "original": "每週三5~6\t社102"
+                    "place": "社101",
+                    "original": "每週三5~6\t社101"
                 }
             ],
             "sign": "是",
@@ -70160,9 +70501,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "文5F06_L",
+                    "original": "每週三3~4\t文5F06_L"
                 }
             ],
             "sign": "是",
@@ -70352,8 +70696,8 @@
                         3,
                         4
                     ],
-                    "place": "文4F05_L",
-                    "original": "每週三3~4\t文4F05_L"
+                    "place": "文3F01_L",
+                    "original": "每週三3~4\t文3F01_L"
                 }
             ],
             "sign": "是",
@@ -70445,9 +70789,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "社109",
+                    "original": "每週三3~4\t社109"
                 }
             ],
             "sign": "是",
@@ -70745,8 +71092,8 @@
                         3,
                         4
                     ],
-                    "place": "文5F06_L",
-                    "original": "每週三3~4\t文5F06_L"
+                    "place": "法1F05",
+                    "original": "每週三3~4\t法1F05"
                 }
             ],
             "sign": "是",
@@ -70790,8 +71137,8 @@
                         1,
                         2
                     ],
-                    "place": "文4F05_L",
-                    "original": "每週三1~2\t文4F05_L"
+                    "place": "文3F01_L",
+                    "original": "每週三1~2\t文3F01_L"
                 }
             ],
             "sign": "是",
@@ -71002,8 +71349,8 @@
                         3,
                         4
                     ],
-                    "place": "文4F09",
-                    "original": "每週三3~4\t文4F09"
+                    "place": "文4F07",
+                    "original": "每週三3~4\t文4F07"
                 }
             ],
             "sign": "是",
@@ -71303,9 +71650,16 @@
                     "class": "",
                     "category": "共同科",
                     "original": "共同科4"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "斯拉夫語言文化學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
                 "選"
             ],
             "title": {
@@ -71329,8 +71683,8 @@
                         3,
                         4
                     ],
-                    "place": "文4F07",
-                    "original": "每週三3~4\t文4F07"
+                    "place": "社113",
+                    "original": "每週三3~4\t社113"
                 }
             ],
             "sign": "否",
@@ -71348,9 +71702,16 @@
                     "class": "",
                     "category": "共同科",
                     "original": "共同科4"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "斯拉夫語言文化學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
                 "選"
             ],
             "title": {
@@ -71458,9 +71819,23 @@
                     "class": "",
                     "category": "民藝與文資所",
                     "original": "民藝與文資所2"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "歷史實踐與文化資產學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "歷史實踐與文化資產學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選",
                 "選"
             ],
@@ -71679,7 +72054,7 @@
                 "ch": "證券分析",
                 "en": "Security Analysis",
                 "limit": false,
-                "other": "教室：教學309，與進修部合開(N4026)。歡迎企碩A班修課。"
+                "other": "與進修部合開(N4026)。歡迎企碩A班修課。"
             },
             "teacher": [
                 "王祝三"
@@ -71697,8 +72072,8 @@
                         11,
                         12
                     ],
-                    "place": "N/A",
-                    "original": "每週三10~12"
+                    "place": "408",
+                    "original": "每週三10~12\t408"
                 }
             ],
             "sign": "否",
@@ -72289,7 +72664,8 @@
                         4
                     ],
                     "place": "電1F05",
-                    "original": "每週三2~4\t電1F05"
+                    "original": "每週三2~4\t電1F05",
+                    "place2": "資B1F-04"
                 }
             ],
             "sign": "否",
@@ -72461,9 +72837,23 @@
                     "class": "",
                     "category": "民藝與文資所",
                     "original": "民藝與文資所2"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "歷史實踐與文化資產學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "歷史實踐與文化資產學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選",
                 "選"
             ],
@@ -73186,6 +73576,54 @@
         {
             "year": "115",
             "semester": "2",
+            "courseID": "M5248",
+            "department": "企博",
+            "department_level": [
+                {
+                    "grade": "1",
+                    "class": "B",
+                    "category": "企博",
+                    "original": "企博1B"
+                }
+            ],
+            "compulsory": [
+                "選"
+            ],
+            "title": {
+                "ch": "策略與創新",
+                "en": "Strategy and Innovation",
+                "limit": false,
+                "other": "115.12.22通知新增課程。「策略組織與人資組必修」。"
+            },
+            "teacher": [
+                "陳宥杉",
+                "鄭啟均",
+                "彭奕農"
+            ],
+            "category": "半",
+            "credit": "3",
+            "hours": "3",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 3,
+                    "time_category": "A",
+                    "sessions": [
+                        10,
+                        11,
+                        12
+                    ],
+                    "place": "N/A",
+                    "original": "每週三10~12"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "12"
+        },
+        {
+            "year": "115",
+            "semester": "2",
             "courseID": "M5316",
             "department": "企碩",
             "department_level": [
@@ -73531,7 +73969,7 @@
                 "ch": "資訊傳播專題研討",
                 "en": "Seminar on Digital Contents Creation and Management",
                 "limit": false,
-                "other": "胡婉玲(0.5)，楊運秀(1)，汪志堅(1.5)"
+                "other": "胡婉玲(0.5)，楊運秀(1)，汪志堅(1.5)。115.12.21通知上課時間異動"
             },
             "teacher": [
                 "汪志堅",
@@ -73547,12 +73985,12 @@
                     "courseTime": 3,
                     "time_category": "A",
                     "sessions": [
-                        7,
                         8,
-                        9
+                        9,
+                        10
                     ],
                     "place": "商8F40",
-                    "original": "每週三7~9\t商8F40"
+                    "original": "每週三8~10\t商8F40"
                 }
             ],
             "sign": "否",
@@ -74808,7 +75246,7 @@
                 "ch": "人工智慧倫理",
                 "en": "AI Ethics",
                 "limit": false,
-                "other": "衛星課程(本校協同教師：黃泰然)。主導：東海大學/甘偵蓉老師/每週三6-8節(14:10-17:10)。遠距上課YouTube位置:www.youtube.com/@EthicsPhil。課程網頁:https://sites.google.com/go.thu.edu.tw/aiethics"
+                "other": "衛星課程(本校協同教師：黃泰然)。主導：東海大學甘偵蓉老師、清華大學陳宜欣老師/每週三6-8節(14:10-17:10)。遠距上課位置：https://www.youtube.com/@AI-Ethics_2026"
             },
             "teacher": [
                 "黃泰然"
@@ -75581,6 +76019,72 @@
         {
             "year": "115",
             "semester": "2",
+            "courseID": "U2663",
+            "department": "歷史系",
+            "department_level": [
+                {
+                    "grade": "2",
+                    "class": "",
+                    "category": "歷史系",
+                    "original": "歷史系2"
+                },
+                {
+                    "grade": "3",
+                    "class": "",
+                    "category": "歷史系",
+                    "original": "歷史系3"
+                },
+                {
+                    "grade": "4",
+                    "class": "",
+                    "category": "歷史系",
+                    "original": "歷史系4"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "文化與溝通外語授課學士學分學程"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選",
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "美洲史（二）：十九至二十世紀",
+                "en": "History of Americas: From the Nineteenth to the Twentieth         Century",
+                "limit": true,
+                "other": "上課時間10:00-13:00，為3小時課程。"
+            },
+            "teacher": [
+                "褚縈瑩"
+            ],
+            "category": "半",
+            "credit": "3",
+            "hours": "3",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 3,
+                    "time_category": "A",
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "社112",
+                    "original": "每週三3~4\t社112"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "40"
+        },
+        {
+            "year": "115",
+            "semester": "2",
             "courseID": "U2681",
             "department": "社學系",
             "department_level": [
@@ -75612,10 +76116,17 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "微學程",
+                    "original": "人權與正義學士微學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
                     "original": "環境、社會與企業治理學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
                 "選",
                 "選",
                 "選",
@@ -76181,7 +76692,8 @@
                         4
                     ],
                     "place": "電1F05",
-                    "original": "每週三2~4\t電1F05"
+                    "original": "每週三2~4\t電1F05",
+                    "place2": "資B1F-04"
                 }
             ],
             "sign": "否",
@@ -77281,8 +77793,8 @@
                 "other": "Recommended for students with CEFR C1 level."
             },
             "teacher": [
-                "******",
-                "******"
+                "蘇嘉駿",
+                "蘇嘉駿"
             ],
             "category": "半",
             "credit": "4",
@@ -77292,9 +77804,12 @@
                 {
                     "courseTime": 1,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週一7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "文4F07",
+                    "original": "每週一7~8\t文4F07"
                 },
                 {
                     "courseTime": 3,
@@ -77524,9 +78039,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三1~2"
+                    "sessions": [
+                        1,
+                        2
+                    ],
+                    "place": "文2F09",
+                    "original": "每週三1~2\t文2F09"
                 },
                 {
                     "courseTime": 4,
@@ -79651,7 +80169,8 @@
                         13
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週四12~13\t臺北校區戶外籃排球場"
+                    "original": "每週四12~13\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "是",
@@ -79793,7 +80312,8 @@
                         11
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週四10~11\t臺北校區戶外籃排球場"
+                    "original": "每週四10~11\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "是",
@@ -80999,7 +81519,7 @@
                 "other": "由吳木鑾老師授課。\n"
             },
             "teacher": [
-                "******"
+                "吳木鑾"
             ],
             "category": "半",
             "credit": "2",
@@ -82408,7 +82928,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "66"
+            "max_people": "61"
         },
         {
             "year": "115",
@@ -82976,7 +83496,8 @@
                         8
                     ],
                     "place": "法1F19",
-                    "original": "每週四7~8\t法1F19"
+                    "original": "每週四7~8\t法1F19",
+                    "place2": "資B1F-01"
                 }
             ],
             "sign": "否",
@@ -83390,7 +83911,8 @@
                         6
                     ],
                     "place": "資B1F-01",
-                    "original": "每週四5~6\t資B1F-01"
+                    "original": "每週四5~6\t資B1F-01",
+                    "place2": "公4F34_GIS"
                 }
             ],
             "sign": "否",
@@ -84369,8 +84891,8 @@
                         5,
                         6
                     ],
-                    "place": "文5F06_L",
-                    "original": "每週四5~6\t文5F06_L"
+                    "place": "文3F09_L",
+                    "original": "每週四5~6\t文3F09_L"
                 }
             ],
             "sign": "否",
@@ -90567,7 +91089,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "98"
+            "max_people": "94"
         },
         {
             "year": "115",
@@ -90914,7 +91436,8 @@
                         7
                     ],
                     "place": "商3F11",
-                    "original": "每週四5~7\t商3F11"
+                    "original": "每週四5~7\t商3F11",
+                    "place2": "商1F15"
                 }
             ],
             "sign": "否",
@@ -91906,9 +92429,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四8~9"
+                    "sessions": [
+                        8,
+                        9
+                    ],
+                    "place": "法2F02",
+                    "original": "每週四8~9\t法2F02"
                 }
             ],
             "sign": "否",
@@ -92105,9 +92631,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F18",
+                    "original": "每週四3~4\t法2F18"
                 }
             ],
             "sign": "否",
@@ -92533,9 +93062,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四1~2"
+                    "sessions": [
+                        1,
+                        2
+                    ],
+                    "place": "法2F17",
+                    "original": "每週四1~2\t法2F17"
                 }
             ],
             "sign": "否",
@@ -92690,9 +93222,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F27",
+                    "original": "每週四5~6\t法2F27"
                 }
             ],
             "sign": "否",
@@ -92788,9 +93323,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "208",
+                    "original": "每週四7~8\t208"
                 }
             ],
             "sign": "否",
@@ -93363,9 +93901,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法5F20",
+                    "original": "每週四5~6\t法5F20"
                 }
             ],
             "sign": "否",
@@ -93586,9 +94127,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法5F20",
+                    "original": "每週四3~4\t法5F20"
                 }
             ],
             "sign": "否",
@@ -94529,8 +95073,8 @@
                         8,
                         9
                     ],
-                    "place": "208",
-                    "original": "每週四8~9\t208"
+                    "place": "209",
+                    "original": "每週四8~9\t209"
                 }
             ],
             "sign": "否",
@@ -95422,9 +95966,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四8~9"
+                    "sessions": [
+                        8,
+                        9
+                    ],
+                    "place": "法2F02",
+                    "original": "每週四8~9\t法2F02"
                 }
             ],
             "sign": "否",
@@ -95708,9 +96255,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F27",
+                    "original": "每週四5~6\t法2F27"
                 }
             ],
             "sign": "否",
@@ -96030,9 +96580,23 @@
                     "class": "",
                     "category": "外語系",
                     "original": "外語系2"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "文化與溝通外語授課學士學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "文化與溝通英語授課微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選"
             ],
             "title": {
@@ -97581,9 +98145,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四7~8"
+                    "sessions": [
+                        7,
+                        8
+                    ],
+                    "place": "社103",
+                    "original": "每週四7~8\t社103"
                 }
             ],
             "sign": "是",
@@ -97946,9 +98513,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "社103",
+                    "original": "每週四5~6\t社103"
                 }
             ],
             "sign": "是",
@@ -98065,8 +98635,8 @@
                         1,
                         2
                     ],
-                    "place": "文3F09_L",
-                    "original": "每週四1~2\t文3F09_L"
+                    "place": "社105",
+                    "original": "每週四1~2\t社105"
                 }
             ],
             "sign": "是",
@@ -98127,9 +98697,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "社105",
+                    "original": "每週四3~4\t社105"
                 }
             ],
             "sign": "是",
@@ -98169,9 +98742,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "文3F11_L",
+                    "original": "每週四3~4\t文3F11_L"
                 }
             ],
             "sign": "否",
@@ -98454,9 +99030,12 @@
                 {
                     "courseTime": 4,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週四3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "文1F11",
+                    "original": "每週四3~4\t文1F11"
                 }
             ],
             "sign": "是",
@@ -98694,12 +99273,12 @@
                     "courseTime": 4,
                     "time_category": "A",
                     "sessions": [
-                        5,
-                        6,
-                        7
+                        2,
+                        3,
+                        4
                     ],
-                    "place": "公2F34",
-                    "original": "每週四5~7\t公2F34"
+                    "place": "公1F12",
+                    "original": "每週四2~4\t公1F12"
                 }
             ],
             "sign": "否",
@@ -99709,9 +100288,23 @@
                     "class": "",
                     "category": "民藝與文資所",
                     "original": "民藝與文資所2"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "歷史實踐與文化資產學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "歷史實踐與文化資產學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選",
                 "選"
             ],
@@ -100079,6 +100672,119 @@
             "sign": "否",
             "sign_people": "-",
             "max_people": "15"
+        },
+        {
+            "year": "115",
+            "semester": "2",
+            "courseID": "M5250",
+            "department": "社工碩",
+            "department_level": [
+                {
+                    "grade": "1",
+                    "class": "",
+                    "category": "社工碩",
+                    "original": "社工碩1"
+                },
+                {
+                    "grade": "2",
+                    "class": "",
+                    "category": "社工碩",
+                    "original": "社工碩2"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "高齡犯罪、被害保護與跨域介入",
+                "en": "Crime, Victim Protection, and Interdisciplinary Intervention of Older Adults",
+                "limit": false,
+                "other": "跨域共授課程\n上課地點為社科722碩博教室"
+            },
+            "teacher": [
+                "劉素芬",
+                "黃蘭媖"
+            ],
+            "category": "半",
+            "credit": "3",
+            "hours": "3",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 4,
+                    "time_category": "A",
+                    "sessions": "N/A",
+                    "place": "N/A",
+                    "original": "每週四2~4"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "7"
+        },
+        {
+            "year": "115",
+            "semester": "2",
+            "courseID": "M5251",
+            "department": "犯罪學碩",
+            "department_level": [
+                {
+                    "grade": "1",
+                    "class": "",
+                    "category": "犯罪學碩",
+                    "original": "犯罪學碩1"
+                },
+                {
+                    "grade": "2",
+                    "class": "",
+                    "category": "犯罪學碩",
+                    "original": "犯罪學碩2"
+                },
+                {
+                    "grade": "1",
+                    "class": "",
+                    "category": "犯碩職",
+                    "original": "犯碩職1"
+                },
+                {
+                    "grade": "2",
+                    "class": "",
+                    "category": "犯碩職",
+                    "original": "犯碩職2"
+                }
+            ],
+            "compulsory": [
+                "選",
+                "選",
+                "選",
+                "選"
+            ],
+            "title": {
+                "ch": "高齡犯罪、被害保護與跨域介入",
+                "en": "Crime, Victim Protection, and Interdisciplinary Intervention of Older Adults",
+                "limit": false,
+                "other": "跨域共授課程\n上課地點為社科722碩博教室"
+            },
+            "teacher": [
+                "黃蘭媖"
+            ],
+            "category": "半",
+            "credit": "3",
+            "hours": "3",
+            "language": "中文",
+            "course_detail": [
+                {
+                    "courseTime": 4,
+                    "time_category": "A",
+                    "sessions": "N/A",
+                    "place": "N/A",
+                    "original": "每週四2~4"
+                }
+            ],
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "7"
         },
         {
             "year": "115",
@@ -100612,8 +101318,8 @@
                         11,
                         12
                     ],
-                    "place": "N/A",
-                    "original": "每週四10~12"
+                    "place": "710",
+                    "original": "每週四10~12\t710"
                 }
             ],
             "sign": "否",
@@ -101048,7 +101754,7 @@
                 "ch": "投資實證研究",
                 "en": "Empirical Studies on Investments",
                 "limit": false,
-                "other": "教室：教學7F"
+                "other": "教室：教學7F11"
             },
             "teacher": [
                 "王祝三"
@@ -101066,8 +101772,8 @@
                         11,
                         12
                     ],
-                    "place": "N/A",
-                    "original": "每週四10~12"
+                    "place": "711",
+                    "original": "每週四10~12\t711"
                 }
             ],
             "sign": "否",
@@ -102448,7 +103154,8 @@
                         12
                     ],
                     "place": "713",
-                    "original": "每週四10~12\t713"
+                    "original": "每週四10~12\t713",
+                    "place2": "105電腦教室"
                 }
             ],
             "sign": "否",
@@ -103047,9 +103754,16 @@
                     "class": "",
                     "category": "社學系",
                     "original": "社學系4"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "人權與正義學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
                 "選",
                 "選",
                 "選"
@@ -103465,9 +104179,16 @@
                     "class": "",
                     "category": "社學系",
                     "original": "社學系3"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "人權與正義學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
                 "選"
             ],
             "title": {
@@ -103527,7 +104248,7 @@
                 "ch": "機率與統計-台大",
                 "en": "Probability and Statistics",
                 "limit": false,
-                "other": "(主導)台大葉丙成老師。同步遠距上課時間：週四11-13節，2/26(20:00-22:00)；3/11、3/25、4/8、5/6、5/20、6/3(20:00-21:00)。同步考試時間：4/15及6/10(14:30-17:30)（在此時段無法應考的學生請勿修課）。遠距上課位置：https://meet.google.com/ipj-iqku-idj"
+                "other": "(主導)台大葉丙成老師。同步遠距上課時間：週四6-8節、12-13節，同步線上講題：2/25(20:00-22:00)；3/11、3/25、4/8、5/6、5/20、6/3(20:00-21:00)。同步考試時間：4/15及6/10(14:30-17:30)（在此時段無法應考的學生請勿修課）。遠距上課位置：https://meet.google.com/ipj-iqku-idj"
             },
             "teacher": [
                 "******"
@@ -103640,6 +104361,12 @@
                 {
                     "grade": "N/A",
                     "class": "N/A",
+                    "category": "學分學程",
+                    "original": "晶片系統學士學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
                     "category": "微學程",
                     "original": "經濟資料科學學士微學程"
                 },
@@ -103651,6 +104378,7 @@
                 }
             ],
             "compulsory": [
+                "選",
                 "選",
                 "選",
                 "選",
@@ -104774,9 +105502,12 @@
                 {
                     "courseTime": 3,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週三1~2"
+                    "sessions": [
+                        1,
+                        2
+                    ],
+                    "place": "文2F09",
+                    "original": "每週三1~2\t文2F09"
                 },
                 {
                     "courseTime": 4,
@@ -107214,7 +107945,8 @@
                         11
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週五10~11\t臺北校區戶外籃排球場"
+                    "original": "每週五10~11\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "否",
@@ -107266,7 +107998,8 @@
                         13
                     ],
                     "place": "臺北校區戶外籃排球場",
-                    "original": "每週五12~13\t臺北校區戶外籃排球場"
+                    "original": "每週五12~13\t臺北校區戶外籃排球場",
+                    "place2": "313"
                 }
             ],
             "sign": "否",
@@ -109376,13 +110109,13 @@
                         7,
                         8
                     ],
-                    "place": "文3F09_L",
-                    "original": "每週五7~8\t文3F09_L"
+                    "place": "文3F10_L",
+                    "original": "每週五7~8\t文3F10_L"
                 }
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "0"
+            "max_people": "40"
         },
         {
             "year": "115",
@@ -110031,7 +110764,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "0"
+            "max_people": "40"
         },
         {
             "year": "115",
@@ -110447,7 +111180,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "0"
+            "max_people": "40"
         },
         {
             "year": "115",
@@ -110604,7 +111337,7 @@
             ],
             "sign": "否",
             "sign_people": "-",
-            "max_people": "43"
+            "max_people": "42"
         },
         {
             "year": "115",
@@ -110911,8 +111644,8 @@
                         7,
                         8
                     ],
-                    "place": "文3F02_L",
-                    "original": "每週五7~8\t文3F02_L"
+                    "place": "文3F01_L",
+                    "original": "每週五7~8\t文3F01_L"
                 }
             ],
             "sign": "否",
@@ -111099,8 +111832,8 @@
                         7,
                         8
                     ],
-                    "place": "文3F10_L",
-                    "original": "每週五7~8\t文3F10_L"
+                    "place": "文3F09_L",
+                    "original": "每週五7~8\t文3F09_L"
                 }
             ],
             "sign": "否",
@@ -111557,9 +112290,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "公2F05",
+                    "original": "每週五5~6\t公2F05"
                 }
             ],
             "sign": "否",
@@ -115010,9 +115746,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五2~3"
+                    "sessions": [
+                        2,
+                        3
+                    ],
+                    "place": "法2F03",
+                    "original": "每週五2~3\t法2F03"
                 }
             ],
             "sign": "否",
@@ -115334,9 +116073,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F18",
+                    "original": "每週五3~4\t法2F18"
                 }
             ],
             "sign": "否",
@@ -115767,9 +116509,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "法2F15",
+                    "original": "每週五3~4\t法2F15"
                 }
             ],
             "sign": "否",
@@ -116115,9 +116860,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F16",
+                    "original": "每週五5~6\t法2F16"
                 }
             ],
             "sign": "否",
@@ -117392,8 +118140,8 @@
                         7,
                         8
                     ],
-                    "place": "文2F07",
-                    "original": "每週五7~8\t文2F07"
+                    "place": "文2F09",
+                    "original": "每週五7~8\t文2F09"
                 }
             ],
             "sign": "否",
@@ -117510,9 +118258,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五2~3"
+                    "sessions": [
+                        2,
+                        3
+                    ],
+                    "place": "法2F03",
+                    "original": "每週五2~3\t法2F03"
                 }
             ],
             "sign": "否",
@@ -118158,9 +118909,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五5~6"
+                    "sessions": [
+                        5,
+                        6
+                    ],
+                    "place": "法2F16",
+                    "original": "每週五5~6\t法2F16"
                 }
             ],
             "sign": "否",
@@ -119212,9 +119966,12 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五3~4"
+                    "sessions": [
+                        3,
+                        4
+                    ],
+                    "place": "文4F06_互動",
+                    "original": "每週五3~4\t文4F06_互動"
                 }
             ],
             "sign": "是",
@@ -119721,7 +120478,8 @@
                         6
                     ],
                     "place": "公1F01",
-                    "original": "每週五5~6\t公1F01"
+                    "original": "每週五5~6\t公1F01",
+                    "place2": "資1F-10"
                 }
             ],
             "sign": "否",
@@ -120189,8 +120947,8 @@
                         5,
                         6
                     ],
-                    "place": "文3F12_L",
-                    "original": "每週五5~6\t文3F12_L"
+                    "place": "文3F10_L",
+                    "original": "每週五5~6\t文3F10_L"
                 }
             ],
             "sign": "是",
@@ -121278,8 +122036,8 @@
                         11,
                         12
                     ],
-                    "place": "N/A",
-                    "original": "每週五10~12"
+                    "place": "709",
+                    "original": "每週五10~12\t709"
                 }
             ],
             "sign": "否",
@@ -121667,17 +122425,10 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "微學程",
-                    "original": "人權與正義學士微學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "微學程",
                     "original": "性別學士微學程"
                 }
             ],
             "compulsory": [
-                "選",
                 "選",
                 "選",
                 "選",
@@ -121820,8 +122571,8 @@
                         11,
                         12
                     ],
-                    "place": "N/A",
-                    "original": "每週五10~12"
+                    "place": "711",
+                    "original": "每週五10~12\t711"
                 }
             ],
             "sign": "否",
@@ -122208,8 +122959,8 @@
                         3,
                         4
                     ],
-                    "place": "商8F02",
-                    "original": "每週五2~4\t商8F02"
+                    "place": "商2F04",
+                    "original": "每週五2~4\t商2F04"
                 }
             ],
             "sign": "是",
@@ -122219,7 +122970,7 @@
         {
             "year": "115",
             "semester": "2",
-            "courseID": "M5247",
+            "courseID": "M5245",
             "department": "資訊碩",
             "department_level": [
                 {
@@ -122227,54 +122978,40 @@
                     "class": "",
                     "category": "資訊碩",
                     "original": "資訊碩1"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "N/A",
-                    "original": "英語商學碩士學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "N/A",
-                    "original": "電子商務碩士學程"
                 }
             ],
             "compulsory": [
-                "選",
-                "選",
                 "選"
             ],
             "title": {
-                "ch": "網路消費行為專題研討",
-                "en": "Seminar on Internet Consumer Behavior",
+                "ch": "大數據分析",
+                "en": "Big Data Analysis",
                 "limit": false,
-                "other": " "
+                "other": "115.12.21通知新增課程"
             },
             "teacher": [
-                "潘令妍"
+                "曹偉駿"
             ],
             "category": "半",
             "credit": "3",
             "hours": "3",
-            "language": "英語Predominantly English",
+            "language": "中文",
             "course_detail": [
                 {
                     "courseTime": 5,
                     "time_category": "A",
                     "sessions": [
-                        2,
-                        3,
-                        4
+                        5,
+                        6,
+                        7
                     ],
-                    "place": "商3F16",
-                    "original": "每週五2~4\t商3F16"
+                    "place": "商1F04",
+                    "original": "每週五5~7\t商1F04"
                 }
             ],
-            "sign": "是",
-            "sign_people": "1",
-            "max_people": "7"
+            "sign": "否",
+            "sign_people": "-",
+            "max_people": "10"
         },
         {
             "year": "115",
@@ -122667,7 +123404,7 @@
                 "ch": "資訊安全",
                 "en": "Information Security",
                 "limit": false,
-                "other": "[停開]"
+                "other": "[停開]115.12.04通知停開"
             },
             "teacher": [
                 "曹偉駿"
@@ -122754,8 +123491,8 @@
                         11,
                         12
                     ],
-                    "place": "N/A",
-                    "original": "每週五10~12"
+                    "place": "714-5",
+                    "original": "每週五10~12\t714-5"
                 }
             ],
             "sign": "否",
@@ -122882,9 +123619,16 @@
                     "class": "N/A",
                     "category": "微學程",
                     "original": "高齡社區照顧微學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "社會關懷學士微學程"
                 }
             ],
             "compulsory": [
+                "選",
                 "選",
                 "選",
                 "選",
@@ -123817,73 +124561,6 @@
         {
             "year": "115",
             "semester": "2",
-            "courseID": "U2663",
-            "department": "歷史系",
-            "department_level": [
-                {
-                    "grade": "2",
-                    "class": "",
-                    "category": "歷史系",
-                    "original": "歷史系2"
-                },
-                {
-                    "grade": "3",
-                    "class": "",
-                    "category": "歷史系",
-                    "original": "歷史系3"
-                },
-                {
-                    "grade": "4",
-                    "class": "",
-                    "category": "歷史系",
-                    "original": "歷史系4"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "文化與溝通外語授課學士學分學程"
-                }
-            ],
-            "compulsory": [
-                "選",
-                "選",
-                "選",
-                "選"
-            ],
-            "title": {
-                "ch": "美洲史（二）：十九至二十世紀",
-                "en": "History of Americas: From the Nineteenth to the Twentieth         Century",
-                "limit": true,
-                "other": " "
-            },
-            "teacher": [
-                "褚縈瑩"
-            ],
-            "category": "半",
-            "credit": "3",
-            "hours": "3",
-            "language": "中文",
-            "course_detail": [
-                {
-                    "courseTime": 5,
-                    "time_category": "A",
-                    "sessions": [
-                        7,
-                        8,
-                        9
-                    ],
-                    "place": "文2F10",
-                    "original": "每週五7~9\t文2F10"
-                }
-            ],
-            "sign": "否",
-            "sign_people": "-",
-            "max_people": "40"
-        },
-        {
-            "year": "115",
-            "semester": "2",
             "courseID": "U2689",
             "department": "社學系",
             "department_level": [
@@ -123981,9 +124658,13 @@
                 {
                     "courseTime": 5,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週五2~4"
+                    "sessions": [
+                        2,
+                        3,
+                        4
+                    ],
+                    "place": "商3F11",
+                    "original": "每週五2~4\t商3F11"
                 }
             ],
             "sign": "否",
@@ -125253,17 +125934,10 @@
                     "grade": "N/A",
                     "class": "N/A",
                     "category": "微學程",
-                    "original": "人權與正義學士微學程"
-                },
-                {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "微學程",
                     "original": "性別學士微學程"
                 }
             ],
             "compulsory": [
-                "選",
                 "選",
                 "選",
                 "選",
@@ -125451,9 +126125,23 @@
                     "class": "",
                     "category": "休運系",
                     "original": "休運系4"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "學分學程",
+                    "original": "日本研究學分學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
+                    "category": "微學程",
+                    "original": "日本研究微學程"
                 }
             ],
             "compulsory": [
+                "選",
+                "選",
                 "選"
             ],
             "title": {
@@ -125620,12 +126308,6 @@
             "department": "通訊系",
             "department_level": [
                 {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "晶片系統學士學分學程"
-                },
-                {
                     "grade": "1",
                     "class": "",
                     "category": "通訊碩",
@@ -125645,7 +126327,6 @@
                 }
             ],
             "compulsory": [
-                "選",
                 "選",
                 "選",
                 "選"
@@ -127425,11 +128106,18 @@
                 {
                     "grade": "N/A",
                     "class": "N/A",
+                    "category": "微學程",
+                    "original": "人權與正義學士微學程"
+                },
+                {
+                    "grade": "N/A",
+                    "class": "N/A",
                     "category": "通識",
                     "original": "105-向度三"
                 }
             ],
             "compulsory": [
+                "通",
                 "通"
             ],
             "title": {
@@ -127504,8 +128192,8 @@
                         7,
                         8
                     ],
-                    "place": "文3F01_L",
-                    "original": "每週五7~8\t文3F01_L"
+                    "place": "文2F11",
+                    "original": "每週五7~8\t文2F11"
                 }
             ],
             "sign": "否",
@@ -129270,12 +129958,6 @@
             "department": "犯碩職",
             "department_level": [
                 {
-                    "grade": "N/A",
-                    "class": "N/A",
-                    "category": "學分學程",
-                    "original": "晶片系統學士學分學程"
-                },
-                {
                     "grade": "1",
                     "class": "",
                     "category": "犯碩職",
@@ -129289,7 +129971,6 @@
                 }
             ],
             "compulsory": [
-                "必",
                 "必",
                 "必"
             ],
@@ -130353,9 +131034,12 @@
                 {
                     "courseTime": 6,
                     "time_category": "A",
-                    "sessions": "N/A",
-                    "place": "N/A",
-                    "original": "每週六2~3"
+                    "sessions": [
+                        2,
+                        3
+                    ],
+                    "place": "305",
+                    "original": "每週六2~3\t305"
                 }
             ],
             "sign": "否",
@@ -130762,8 +131446,8 @@
                         1,
                         2
                     ],
-                    "place": "312",
-                    "original": "每週六1~2\t312"
+                    "place": "408",
+                    "original": "每週六1~2\t408"
                 }
             ],
             "sign": "是",
@@ -130873,8 +131557,8 @@
                         5,
                         6
                     ],
-                    "place": "314",
-                    "original": "每週六5~6\t314"
+                    "place": "315",
+                    "original": "每週六5~6\t315"
                 }
             ],
             "sign": "否",
@@ -132305,8 +132989,8 @@
                         3,
                         4
                     ],
-                    "place": "314",
-                    "original": "每週六2~4\t314"
+                    "place": "410",
+                    "original": "每週六2~4\t410"
                 }
             ],
             "sign": "是",
@@ -135164,7 +135848,7 @@
                 "ch": "行政執行署實習",
                 "en": "Administrative Enforcement Agency Internship",
                 "limit": true,
-                "other": "1.法專生先修科目：行政法。\n2.日7非上課時間，實習地點於法務部行政執行署新北分署，每學期至少24小時。\n3.本課程初選無法選課，有意選修者請至系網頁下載申請書，填寫後至遲於116年1月4日前繳交。\n4.116年2月23日（二）中午12時10分於法6F04舉辦說明甄選會。"
+                "other": "備註：\n1.先修科目：行政法。\n2.日7非上課時間，實習地點於法務部行政執行署新北分署，每學期至少24小時。\n3.本課程初選無法選課，有意選修者請至系網頁下載申請書，於116年1月 18日（一）上午11時前將申請表Word檔e-mail至law.ntpu@gmail.com。\n4.須參加116年2月23日（二）中午12：10於三峽法604研討室舉辦之課程說明暨甄選會。"
             },
             "teacher": [
                 "林超駿"
@@ -135353,7 +136037,7 @@
                 "ch": "行政執行署實習",
                 "en": "Administrative Enforcement Agency Internship",
                 "limit": true,
-                "other": "1.先修科目：行政法。\n2.日7非上課時間，實習地點於法務部行政執行署新北分署，每學期至少24小時。\n3.本課程初選無法選課，有意選修者請至系網頁下載申請書，填寫後至遲於116年1月4日前繳交。\n4.116年2月23日（二）中午12時10分於法6F04舉辦說明甄選會。"
+                "other": "1.先修科目：行政法。\n2.日7非上課時間，實習地點於法務部行政執行署新北分署，每學期至少24小時。\n3.本課程初選無法選課，有意選修者請至系網頁下載申請書，於116年1月 18日（一）上午11時前將申請表Word檔e-mail至law.ntpu@gmail.com。\n4.須參加116年2月23日（二）中午12：10於三峽法604研討室舉辦之課程說明暨甄選會。"
             },
             "teacher": [
                 "林超駿"
@@ -135839,7 +136523,6 @@
         "數位多媒體學士學分學程",
         "文創產業行銷學程",
         "文化與溝通外語授課學士學分學程",
-        "文化與溝通英語授課學士學",
         "文化與溝通英語授課微學程",
         "文化與觀光學士學分學程",
         "文化與觀光學士微學程",
