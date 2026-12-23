@@ -83,6 +83,7 @@
 </template>
 
 <script setup>
+import { track } from '@/utils/analytics'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import BaseModal from './BaseModal.vue'
@@ -148,6 +149,8 @@ const shapeStyle = (preset) => {
   return { height: `${height}px`, width: `${Math.round(height * ratio)}px` }
 }
 
+const exportChoice = () => ({ preset: presetID.value, theme: theme.value, align: align.value })
+
 const clearPreview = () => {
   if (previewUrl.value) URL.revokeObjectURL(previewUrl.value)
   previewUrl.value = ''
@@ -190,6 +193,7 @@ const download = () => {
   link.download = fileName.value
   link.click()
   ui.showToast('課表圖片已下載')
+  track('export_download', exportChoice())
 }
 
 const imageFile = () => new File([blob.value], fileName.value, { type: 'image/png' })
@@ -204,6 +208,7 @@ const canShareFile = computed(() => {
   }
 })
 const shareFile = async () => {
+  track('export_share', exportChoice())
   try {
     await navigator.share({ files: [imageFile()] })
   } catch {
@@ -223,7 +228,10 @@ watch(align, (value) => {
   storageSet(ALIGN_KEY, value)
   render()
 })
-onMounted(render)
+onMounted(() => {
+  track('export_open')
+  render()
+})
 onBeforeUnmount(() => {
   renderID += 1
   clearPreview()

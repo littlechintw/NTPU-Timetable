@@ -45,6 +45,7 @@
 </template>
 
 <script setup>
+import { track } from '@/utils/analytics'
 import { onMounted, ref } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import BaseModal from './BaseModal.vue'
@@ -66,16 +67,19 @@ const copy = async () => {
     await navigator.clipboard.writeText(props.url)
     copied.value = true
     copyFailed.value = false
+    track('share_copy')
   } catch {
     copyFailed.value = true // 瀏覽器不允許複製時，請使用者手動選取輸入框裡的網址
   }
 }
 
 const nativeShare = () => {
+  track('share_native')
   navigator.share({ title: '我的北大課表', url: props.url }).catch(() => {})
 }
 
 onMounted(async () => {
+  track('share_open', { course_count: props.count })
   // QR Code 套件只有這裡會用到，開啟時才載入
   const { default: QRCode } = await import('qrcode')
   qrSvg.value = await QRCode.toString(props.url, {

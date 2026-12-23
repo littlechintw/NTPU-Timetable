@@ -1,6 +1,7 @@
 // 介面狀態：提示訊息（toast）、課表預覽、手機版分頁、使用說明視窗
 
 import { defineStore } from 'pinia'
+import { track } from '@/utils/analytics'
 import { ref, shallowRef } from 'vue'
 import { storageGet, storageSet } from '@/utils/storage'
 
@@ -37,6 +38,7 @@ export const useUiStore = defineStore('ui', () => {
 
   function openHelp() {
     helpOpen.value = true
+    track('help_open')
   }
 
   function closeHelp() {

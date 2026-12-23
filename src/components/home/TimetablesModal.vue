@@ -72,6 +72,7 @@ import { nextTick, ref } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import BaseModal from './BaseModal.vue'
 import { MAX_NAME_LENGTH, useSelectionStore } from '@/stores/selection'
+import { track } from '@/utils/analytics'
 import { useUiStore } from '@/stores/ui'
 
 const emit = defineEmits(['close'])
@@ -87,6 +88,7 @@ const creditsOf = (timetable) =>
   timetable.courses.reduce((sum, course) => sum + (parseInt(course.credit) || 0), 0)
 
 const pick = (id) => {
+  if (id !== selection.activeID) track('timetable_switch', { count: selection.timetables.length })
   selection.switchTimetable(id)
   emit('close')
 }
@@ -101,12 +103,15 @@ const startRename = async (timetable) => {
 }
 
 const saveName = () => {
-  if (selection.renameTimetable(editingID.value, editingName.value)) editingID.value = null
+  if (!selection.renameTimetable(editingID.value, editingName.value)) return
+  editingID.value = null
+  track('timetable_rename')
 }
 
 const remove = (timetable) => {
   const removed = selection.deleteTimetable(timetable.id)
   if (!removed) return
+  track('timetable_delete')
   ui.showToast(`已刪除「${timetable.name}」`, {
     actionLabel: '復原',
     action: () => selection.restoreTimetable(removed),
@@ -115,9 +120,14 @@ const remove = (timetable) => {
 }
 
 // 新增後直接進入改名，讓使用者順手取個名字
-const createEmpty = () => startRename(selection.createTimetable('新課表'))
-const duplicate = () =>
+const createEmpty = () => {
+  track('timetable_create', { source: 'blank' })
+  startRename(selection.createTimetable('新課表'))
+}
+const duplicate = () => {
+  track('timetable_create', { source: 'duplicate' })
   startRename(selection.createTimetable(`${selection.active.name} 的副本`, selection.courses))
+}
 </script>
 
 <style scoped>

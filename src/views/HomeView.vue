@@ -22,7 +22,7 @@
       :current-count="selection.courses.length"
       @new="(name) => importAsNew(name)"
       @replace="importReplace"
-      @cancel="pendingShare = null"
+      @cancel="cancelImport"
     />
 
     <div class="main-layout">
@@ -79,6 +79,7 @@ import TimetablesModal from '@/components/home/TimetablesModal.vue'
 import TimetableGrid from '@/components/home/TimetableGrid.vue'
 import { useCourseDataStore } from '@/stores/courseData'
 import { useSelectionStore } from '@/stores/selection'
+import { track } from '@/utils/analytics'
 import { useUiStore } from '@/stores/ui'
 
 const SHARE_PARAM = 'courses'
@@ -97,7 +98,9 @@ const pendingShare = ref(null) // 等待使用者決定怎麼處理的分享課�
 
 const openDetail = (courseID) => {
   const course = courseData.getCourse(courseID)
-  if (course) detailCourse.value = course
+  if (!course) return
+  detailCourse.value = course
+  track('course_detail_open')
 }
 
 // 分享連結：把課號和課表名稱放在網址參數裡（?courses=U1066,U1206&name=…）。
@@ -117,11 +120,18 @@ const finishImport = (message) => {
 }
 
 const importAsNew = (name) => {
+  track('share_import', { choice: 'new' })
   const timetable = selection.createTimetable(name, pendingShare.value.courses)
   finishImport(`已存成新課表「${timetable.name}」，原本的課表還在，可以從上方切換`)
 }
 
+const cancelImport = () => {
+  track('share_import', { choice: 'cancel' })
+  pendingShare.value = null
+}
+
 const importReplace = () => {
+  track('share_import', { choice: 'replace' })
   const count = pendingShare.value.courses.length
   selection.replaceAll(pendingShare.value.courses.map((course, index) => ({ ...course, index })))
   finishImport(`已用分享的課表取代（${count} 門課）`)
@@ -164,6 +174,7 @@ const handleShareLink = () => {
   )
   if (existing) {
     const isCurrent = existing.id === selection.activeID
+    track('share_import', { choice: 'already_saved' })
     selection.switchTimetable(existing.id)
     ui.mobileTab = 'timetable'
     ui.showToast(
@@ -178,6 +189,7 @@ const handleShareLink = () => {
   pendingShare.value = { name: sharedName || SHARED_DEFAULT_NAME, courses }
   // 目前的課表是空的：不會蓋掉任何東西，直接載入
   if (selection.courses.length === 0) {
+    track('share_import', { choice: 'auto_empty' })
     const count = courses.length
     selection.replaceAll(courses.map((course, index) => ({ ...course, index })))
     if (sharedName && selection.timetables.length > 1)
@@ -193,6 +205,10 @@ onMounted(async () => {
 
   // 課程資料是定期重新抓取的，先確認已選課程沒有被下架或改時間，有的話會被移出並列在通知裡
   changeNotices.value = selection.reconcile(courseData.getCourse)
+  if (changeNotices.value.length > 0) {
+    const updated = changeNotices.value.filter((notice) => notice.type === 'updated').length
+    track('course_change_notice', { updated, removed: changeNotices.value.length - updated })
+  }
   const shared = handleShareLink()
 
   if (selection.courses.length > 0) ui.mobileTab = 'timetable'

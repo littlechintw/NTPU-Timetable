@@ -4,6 +4,7 @@ import { useCourseDataStore } from '@/stores/courseData'
 import { useSelectionStore } from '@/stores/selection'
 import { useUiStore } from '@/stores/ui'
 import { hasAnyValidTime, hasTimeConflict } from '@/utils/courseTime'
+import { track } from '@/utils/analytics'
 
 export function useCourseActions() {
   const courseData = useCourseDataStore()
@@ -22,6 +23,11 @@ export function useCourseActions() {
       .filter((selected) => hasTimeConflict(course, selected))
       .map(nameOf)
     selection.add(course)
+    track('course_add', {
+      conflict: conflicts.length > 0,
+      untimed: !hasAnyValidTime(course),
+      course_count: selection.courses.length,
+    })
     ui.previewCourse = null
 
     if (!hasAnyValidTime(course)) {
@@ -41,9 +47,13 @@ export function useCourseActions() {
     const course = snapshot.find((item) => item.courseID === courseID)
     if (!course) return
     selection.remove(courseID)
+    track('course_remove', { course_count: selection.courses.length })
     ui.showToast(`已移除「${nameOf(course)}」`, {
       actionLabel: '復原',
-      action: () => selection.replaceAll(snapshot),
+      action: () => {
+        selection.replaceAll(snapshot)
+        track('undo')
+      },
     })
   }
 
@@ -56,9 +66,13 @@ export function useCourseActions() {
     const snapshot = [...selection.courses]
     if (snapshot.length === 0) return
     selection.clear()
+    track('course_clear_all', { course_count: snapshot.length })
     ui.showToast(`已清除 ${snapshot.length} 門課程`, {
       actionLabel: '復原',
-      action: () => selection.replaceAll(snapshot),
+      action: () => {
+        selection.replaceAll(snapshot)
+        track('undo')
+      },
       duration: 8000,
     })
   }

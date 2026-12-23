@@ -37,6 +37,10 @@
         {{ new Date().getFullYear() }}
         <a href="https://littlechin.tw" target="_blank" rel="noopener noreferrer">littlechin.tw</a>
       </p>
+      <p v-if="analyticsEnabled" class="footer-note">
+        本站使用 Google Analytics
+        統計匿名的使用情況（例如哪些功能被使用），用來改善介面；不會記錄你的課表內容或搜尋關鍵字。
+      </p>
     </footer>
 
     <ToastHost />
@@ -44,6 +48,7 @@
 </template>
 
 <script setup>
+import { analyticsEnabled, track } from '@/utils/analytics'
 import AppIcon from '@/components/AppIcon.vue'
 import { RouterView } from 'vue-router'
 import { onMounted, ref } from 'vue'
@@ -78,6 +83,7 @@ const applyTheme = () => {
 const toggleDarkMode = () => {
   isDarkMode.value = !isDarkMode.value
   storageSet('darkMode', isDarkMode.value.toString())
+  track('theme_toggle', { theme: isDarkMode.value ? 'dark' : 'light' })
   applyTheme()
 }
 
@@ -295,6 +301,11 @@ input {
   text-align: center;
   font-size: 0.78rem;
   color: var(--text-3);
+}
+
+.footer-note {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
 }
 
 .app-footer a {

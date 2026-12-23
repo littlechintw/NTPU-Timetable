@@ -1,6 +1,7 @@
 // 搜尋與篩選狀態；結果的衝堂標記由已選課程推導，已選課程改變時自動更新
 
 import { defineStore } from 'pinia'
+import { bucket, track } from '@/utils/analytics'
 import { computed, ref, shallowRef, watch } from 'vue'
 import {
   compareCourses,
@@ -87,6 +88,7 @@ export const useSearchStore = defineStore('search', () => {
     undeterminedCount.value = 0
   }
 
+  let trackTimer = null
   function run() {
     visibleCount.value = PAGE_SIZE
     const keywords = parseKeywords(keyword.value)
@@ -114,6 +116,17 @@ export const useSearchStore = defineStore('search', () => {
     results.value = matched
     undeterminedCount.value = undetermined
     hasSearched.value = true
+
+    // 使用統計：停止操作一下子之後記一次這次搜尋的結果數（不記關鍵字）
+    clearTimeout(trackTimer)
+    trackTimer = setTimeout(() => {
+      track('course_search', {
+        result_count: bucket(matched.length),
+        has_keyword: keywords.length > 0,
+        has_filter: hasActiveFilters.value,
+        hide_conflicts: hideConflicts.value,
+      })
+    }, 2000)
   }
 
   watch(
