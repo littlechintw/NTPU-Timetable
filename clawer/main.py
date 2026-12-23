@@ -163,11 +163,17 @@ def course_info_decode(data):
                     break
 
             # Entries with no day-of-week and no explicit "未維護" marker aren't
-            # a time slot at all — they're notes such as a rainy-day backup
-            # classroom (e.g. "第二教室313") that the school lists in the same
-            # cell as the real time. Skip them instead of storing a fake slot.
+            # a time slot at all — they're notes that the school lists in the
+            # same cell, right after the time slot they belong to. The only kind
+            # seen so far is a second classroom (e.g. "第二教室313", often a
+            # rainy-day backup): keep it on the preceding slot as `place2`.
+            # Anything else is skipped instead of being stored as a fake slot.
             if not day_found and single_data['courseTime'] != 'N':
-                logger.info(f"Skipping non-time-slot entry: {info!r}")
+                second_place = info.replace('第二教室', '', 1).strip() if info.startswith('第二教室') else ''
+                if second_place and output:
+                    output[-1]['place2'] = second_place
+                else:
+                    logger.info(f"Skipping non-time-slot entry: {info!r}")
                 continue
 
             # Parse session times

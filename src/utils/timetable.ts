@@ -36,6 +36,7 @@ const courseToBlocks = (course: Course, preview: boolean): TimetableBlock[] => {
       courseID: course.courseID,
       name: course.title?.ch ?? '',
       place: hasPlace(segment) ? segment.place : '',
+      place2: segment.place2 || '',
       week: segment.time_category === 'O' ? '單週' : segment.time_category === 'E' ? '雙週' : '',
       weekCode: segment.time_category,
       day: segment.courseTime,

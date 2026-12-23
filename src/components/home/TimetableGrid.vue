@@ -6,7 +6,7 @@
         v-for="(column, index) in columns"
         :key="column.day"
         class="tt-day"
-        :class="{ today: column.day === today }"
+        :class="{ today: !readonly && column.day === today }"
         :style="{ gridRow: 1, gridColumn: index + 2 }"
       >
         {{ column.label }}
@@ -34,14 +34,17 @@
         v-for="block in blocks"
         :key="block.key"
         class="tt-block"
-        :class="[`kind-${block.kind}`, { preview: block.preview, conflict: block.conflict }]"
+        :class="[
+          `kind-${block.kind}`,
+          { preview: block.preview, conflict: block.conflict, static: readonly },
+        ]"
         :style="blockStyle(block)"
         :title="
           block.preview
             ? ''
-            : `${block.courseID} ${block.name}${block.place ? '｜' + block.place : ''}`
+            : `${block.courseID} ${block.name}${block.place ? '｜' + block.place : ''}${block.place2 ? '（第二教室 ' + block.place2 + '）' : ''}`
         "
-        @click="!block.preview && $emit('open', block.courseID)"
+        @click="!block.preview && !readonly && $emit('open', block.courseID)"
       >
         <div class="tt-block-name">{{ block.name }}</div>
         <div v-if="block.place || block.week" class="tt-block-place">
@@ -78,7 +81,7 @@ const props = defineProps<{
   columns: DayColumn[]
   rows: Period[]
   empty: boolean // 顯示「課表還是空的」
-  readonly?: boolean // 只能看：不顯示移除按鈕
+  readonly?: boolean // 只能看：不能點開或移除，也不標示今天
 }>()
 defineEmits<{ open: [courseID: string]; remove: [courseID: string] }>()
 
@@ -191,6 +194,14 @@ const blockStyle = (block: TimetableBlock) => ({
 
 .tt-block:hover {
   filter: brightness(1.05);
+}
+
+.tt-block.static {
+  cursor: default;
+}
+
+.tt-block.static:hover {
+  filter: none;
 }
 
 .tt-block-name {

@@ -6,7 +6,11 @@ import { course, detail } from './helpers'
 
 // 用記憶體模擬瀏覽器的 localStorage
 const memory = new Map<string, string>()
+const storageListeners: ((event: { key: string | null }) => void)[] = []
 vi.stubGlobal('window', {
+  addEventListener: (type: string, listener: (event: { key: string | null }) => void) => {
+    if (type === 'storage') storageListeners.push(listener)
+  },
   localStorage: {
     getItem: (key: string) => memory.get(key) ?? null,
     setItem: (key: string, value: string) => void memory.set(key, value),
@@ -19,6 +23,7 @@ const freshLookup = (courses: Course[]) => (courseID: string) =>
 
 beforeEach(() => {
   memory.clear()
+  storageListeners.length = 0
   setActivePinia(createPinia())
 })
 
@@ -99,6 +104,39 @@ describe('多份課表', () => {
 })
 
 const TERM = { year: '115', semester: '2' } // 測試課程預設的學期
+
+describe('同時開兩個分頁', () => {
+  // 模擬另一個分頁存檔：改掉 localStorage 的內容後通知這個分頁
+  const saveFromOtherTab = (change: (state: { timetables: { courses: Course[] }[] }) => void) => {
+    const state = JSON.parse(memory.get('Timetables')!)
+    change(state)
+    memory.set('Timetables', JSON.stringify(state))
+    storageListeners.forEach((listener) => listener({ key: 'Timetables' }))
+  }
+
+  it('另一個分頁加的課會同步過來，之後在這邊加課不會把它蓋掉', () => {
+    const store = useSelectionStore()
+    store.add(course('U1'))
+    saveFromOtherTab((state) => state.timetables[0].courses.push(course('U2')))
+    expect(store.courses.map((item) => item.courseID)).toEqual(['U1', 'U2'])
+
+    store.add(course('U3'))
+    const saved = JSON.parse(memory.get('Timetables')!)
+    expect(saved.timetables[0].courses.map((item: Course) => item.courseID)).toEqual([
+      'U1',
+      'U2',
+      'U3',
+    ])
+  })
+
+  it('別的設定改變時不受影響', () => {
+    const store = useSelectionStore()
+    store.add(course('U1'))
+    memory.set('Timetables', '壞掉的資料')
+    storageListeners.forEach((listener) => listener({ key: 'darkMode' }))
+    expect(store.courses).toHaveLength(1)
+  })
+})
 
 describe('reconcile（開啟時比對最新課程資料）', () => {
   it('內容沒變就什麼都不做', () => {

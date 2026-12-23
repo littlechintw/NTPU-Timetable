@@ -9,6 +9,7 @@ export interface CourseDetail {
   time_category: WeekCategory
   sessions: number[] | string // 節次
   place: string
+  place2?: string // 第二教室（少數課程有，例如戶外課的雨天備用教室）
   original?: string // 學校網頁上的原始文字
 }
 
@@ -77,6 +78,7 @@ export interface CourseTag {
 export interface CourseTimeText {
   text: string
   place: string
+  place2: string // 第二教室，沒有時為空字串
 }
 
 /** 搜尋結果／已選課程清單的一列 */
@@ -98,6 +100,7 @@ export interface TimetableBlock {
   courseID: string
   name: string
   place: string
+  place2: string // 第二教室，沒有時為空字串
   week: string // 「單週」「雙週」或空字串
   weekCode: WeekCategory
   day: number

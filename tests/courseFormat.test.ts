@@ -27,14 +27,21 @@ describe('formatCourseTimes', () => {
       course('A', { course_detail: [detail(1, [5, 6, 7], '公1F16'), detail(3, [2], 'N/A', 'O')] }),
     )
     expect(times).toEqual([
-      { text: '週一 5–7 節', place: '公1F16' },
-      { text: '週三 2 節（單週）', place: '' },
+      { text: '週一 5–7 節', place: '公1F16', place2: '' },
+      { text: '週三 2 節（單週）', place: '', place2: '' },
     ])
   })
 
   it('完全沒有可用時間時顯示「時間未定」', () => {
     expect(formatCourseTimes(course('T', { course_detail: [untimed()] }))).toEqual([
-      { text: '時間未定', place: '' },
+      { text: '時間未定', place: '', place2: '' },
+    ])
+  })
+
+  it('有第二教室時一起帶出來', () => {
+    const slot = { ...detail(1, [10, 11], '戶外籃排球場'), place2: '313' }
+    expect(formatCourseTimes(course('A', { course_detail: [slot] }))).toEqual([
+      { text: '週一 10–11 節', place: '戶外籃排球場', place2: '313' },
     ])
   })
 })
@@ -48,6 +55,14 @@ describe('courseSignature（判斷課程內容有沒有變）', () => {
     )
     expect(courseSignature(base)).not.toBe(courseSignature(course('A', { teacher: ['李老師'] })))
     expect(courseSignature(base)).not.toBe(courseSignature(course('A', { credit: '2' })))
+  })
+
+  it('第二教室變了也算有變；原本沒有第二教室的課簽章不受影響', () => {
+    const slot = detail(1, [5, 6])
+    const plain = course('A', { course_detail: [slot] })
+    const withSecond = course('A', { course_detail: [{ ...slot, place2: '313' }] })
+    expect(courseSignature(plain)).not.toBe(courseSignature(withSecond))
+    expect(courseSignature(plain)).toContain(JSON.stringify(slot.original))
   })
 
   it('學期不同也視為不同：課號可能被重新編給另一門課', () => {

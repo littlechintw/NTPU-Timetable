@@ -41,7 +41,7 @@ export const getTimeSegments = (course: Course): ValidCourseDetail[] => {
   const groups = new Map<string, { detail: ValidCourseDetail; sessions: Set<number> }>()
   for (const detail of course.course_detail || []) {
     if (!isValidCourseDetail(detail)) continue
-    const key = `${detail.courseTime}|${detail.time_category}|${detail.place}`
+    const key = `${detail.courseTime}|${detail.time_category}|${detail.place}|${detail.place2 ?? ''}`
     const group = groups.get(key) ?? { detail, sessions: new Set<number>() }
     groups.set(key, group)
     for (const session of detail.sessions) group.sessions.add(session)

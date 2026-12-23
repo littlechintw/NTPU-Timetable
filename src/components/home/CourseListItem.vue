@@ -22,7 +22,8 @@
       <div v-for="(time, index) in item.times" :key="index" class="course-time">
         <span><AppIcon name="clock" :size="13" /> {{ time.text }}</span>
         <span v-if="time.place" class="course-place"
-          ><AppIcon name="pin" :size="13" /> {{ time.place }}</span
+          ><AppIcon name="pin" :size="13" /> {{ time.place
+          }}<template v-if="time.place2">（第二教室 {{ time.place2 }}）</template></span
         >
       </div>
       <div class="course-tags">

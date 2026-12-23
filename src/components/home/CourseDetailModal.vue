@@ -31,7 +31,8 @@
         <div v-for="(time, index) in times" :key="index">
           {{ time.text
           }}<span v-if="time.place" class="detail-place">
-            <AppIcon name="pin" :size="13" /> {{ time.place }}</span
+            <AppIcon name="pin" :size="13" /> {{ time.place
+            }}<template v-if="time.place2">（第二教室 {{ time.place2 }}）</template></span
           >
         </div>
       </dd>

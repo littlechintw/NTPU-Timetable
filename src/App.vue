@@ -38,7 +38,7 @@
         <a href="https://littlechin.tw" target="_blank" rel="noopener noreferrer">littlechin.tw</a>
       </p>
       <p v-if="analyticsEnabled" class="footer-note">
-        本站使用 Google Analytics
+        本站使用 Google 代碼（Google Analytics）
         統計匿名的使用情況（例如哪些功能被使用），用來改善介面；不會記錄你的課表內容或搜尋關鍵字。
       </p>
     </footer>

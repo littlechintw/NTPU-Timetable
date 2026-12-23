@@ -39,7 +39,7 @@ export const formatTeachers = (course: Course): string =>
 // 單雙週的課會加註（單週）／（雙週），完全沒有可用時間時回傳一筆「時間未定」
 export const formatCourseTimes = (course: Course): CourseTimeText[] => {
   const segments = getTimeSegments(course)
-  if (segments.length === 0) return [{ text: '時間未定', place: '' }]
+  if (segments.length === 0) return [{ text: '時間未定', place: '', place2: '' }]
   return segments.map((segment) => {
     const first = segment.sessions[0]
     const last = segment.sessions[segment.sessions.length - 1]
@@ -49,6 +49,7 @@ export const formatCourseTimes = (course: Course): CourseTimeText[] => {
     return {
       text: `${DAY_NAMES[segment.courseTime] || ''} ${range} 節${week}`,
       place: hasPlace(segment) ? segment.place : '',
+      place2: segment.place2 || '',
     }
   })
 }
@@ -114,7 +115,9 @@ export const courseSignature = (course: Course): string =>
     teacher: course.teacher,
     credit: course.credit,
     hours: course.hours,
-    detail: (course.course_detail || []).map((d) => d.original),
+    detail: (course.course_detail || []).map((d) =>
+      d.place2 ? `${d.original}｜第二教室${d.place2}` : d.original,
+    ),
   })
 
 // 把課程摘要成一行文字，用於異動通知的「異動前 / 異動後」對照
@@ -123,7 +126,7 @@ export const summarizeCourseForNotice = (course: Course | null | undefined): str
   const teacher = formatTeachers(course)
   const times = (course.course_detail || [])
     .filter(isValidCourseDetail)
-    .map((d) => d.original?.replace(/\t/g, ' '))
+    .map((d) => `${d.original?.replace(/\t/g, ' ')}${d.place2 ? `（第二教室 ${d.place2}）` : ''}`)
     .join('；')
   const term = course.year ? `${termLabel(course)} | ` : ''
   return `${term}${teacher || '教師未定'} | ${course.credit ?? '?'} 學分 / ${course.hours ?? '?'} 時數 | ${times || '時間未定'}`

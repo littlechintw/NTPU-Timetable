@@ -1,7 +1,9 @@
 <template>
   <div class="modal-overlay" @click.self="$emit('close')">
     <div
+      ref="dialog"
       class="modal-dialog"
+      tabindex="-1"
       role="dialog"
       aria-modal="true"
       :aria-label="title"
@@ -22,23 +24,69 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 withDefaults(defineProps<{ title: string; maxWidth?: string }>(), { maxWidth: '640px' })
 const emit = defineEmits<{ close: [] }>()
 
-const onKeydown = (event: KeyboardEvent) => {
-  if (event.key === 'Escape') emit('close')
+const dialog = ref<HTMLElement | null>(null)
+let openedFrom: HTMLElement | null = null // 開啟視窗前焦點所在的元素，關閉時還回去
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+
+// 同時開著多個視窗時，只有最上面那個處理鍵盤
+const isTopmost = (): boolean => {
+  const dialogs = document.querySelectorAll('.modal-dialog')
+  return dialogs[dialogs.length - 1] === dialog.value
 }
 
-// 視窗開著時鎖住背景捲動，並支援按 Esc 關閉
+const onKeydown = (event: KeyboardEvent) => {
+  if (!dialog.value || !isTopmost()) return
+  if (event.key === 'Escape') {
+    emit('close')
+    return
+  }
+  if (event.key !== 'Tab') return
+
+  // 把 Tab 鍵的焦點留在視窗裡，不要跑到背景的按鈕
+  const items = [...dialog.value.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+    (item) => item.getClientRects().length > 0,
+  )
+  if (items.length === 0) {
+    event.preventDefault()
+    return
+  }
+  const first = items[0]
+  const last = items[items.length - 1]
+  const current = document.activeElement
+  if (!dialog.value.contains(current)) {
+    event.preventDefault()
+    first.focus()
+  } else if (event.shiftKey && (current === first || current === dialog.value)) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && current === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+// 視窗開著時鎖住背景捲動、把焦點移進視窗，並支援按 Esc 關閉
 onMounted(() => {
+  openedFrom = document.activeElement instanceof HTMLElement ? document.activeElement : null
   document.addEventListener('keydown', onKeydown)
   document.body.style.overflow = 'hidden'
+  // 視窗內容自己指定了焦點（例如名稱輸入框）就不搶
+  nextTick(() => {
+    if (dialog.value && !dialog.value.contains(document.activeElement)) dialog.value.focus()
+  })
 })
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeydown)
-  document.body.style.overflow = ''
+  // 還有別的視窗開著時，背景要繼續鎖住
+  if (document.querySelectorAll('.modal-dialog').length <= 1) document.body.style.overflow = ''
+  if (openedFrom?.isConnected) openedFrom.focus()
 })
 </script>
 
@@ -64,6 +112,10 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+}
+
+.modal-dialog:focus {
+  outline: none;
 }
 
 .modal-header {

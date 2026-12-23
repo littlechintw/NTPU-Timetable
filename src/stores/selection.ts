@@ -96,6 +96,18 @@ export const useSelectionStore = defineStore('selection', () => {
 
   const isSelected = (courseID: string): boolean => selectedIDs.value.has(courseID)
 
+  // 同一個瀏覽器開了兩個分頁時，另一個分頁存檔後這裡跟著更新，
+  // 不然兩邊各改各的，後存的會把先存的蓋掉
+  function syncFromStorage(event: StorageEvent) {
+    if (event.key !== null && event.key !== STORAGE_KEYS.timetables) return
+    const latest = loadTimetables()
+    const keepActive = latest.list.some((item) => item.id === activeID.value)
+    timetables.value = latest.list
+    archives.value = latest.archives
+    if (!keepActive) activeID.value = latest.activeID
+  }
+  if (typeof window !== 'undefined') window.addEventListener('storage', syncFromStorage)
+
   const persist = () => {
     const saved = storageSet(
       STORAGE_KEYS.timetables,
