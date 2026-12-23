@@ -1,0 +1,16 @@
+{
+  "name": "ntpu-timetable-docs-media",
+  "private": true,
+  "type": "module",
+  "description": "產生說明文件用的截圖、教學影片與 PDF 說明書（與網站本身的相依套件分開）",
+  "scripts": {
+    "screenshots": "node capture-screenshots.mjs",
+    "video": "node record-tutorial.mjs",
+    "manual": "node build-manual.mjs",
+    "all": "node capture-screenshots.mjs && node build-manual.mjs && node record-tutorial.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0",
+    "marked": "^16.0.0"
+  }
+}

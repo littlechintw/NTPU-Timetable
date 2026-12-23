@@ -43,13 +43,16 @@ def expected_pre_switch_semester(now=None):
     return None
 
 
+# 探測用的星期：週一。已開放的學期週一一定有課（每學期都有數百門），
+# 所以週一查不到課就可以直接判定「還沒開放」，不用把七天都問過一輪。
+PROBE_WEEK = 1
+
+
 def is_semester_published(year, semester):
-    """Probe the course query system the same way main.py's real crawl does (all 7 weekday buckets).
-    Any non-empty result means the semester's course list has been published."""
-    for week in range(1, 8):
-        if crawler.get_course(year, semester, week):
-            return True
-    return False
+    """Probe the course query system for one weekday only (Monday).
+    週一查不到任何課就視為尚未開放並立刻結束；真的開放後，完整的七天資料由 main.py 負責抓。
+    （若剛好遇到網路錯誤而誤判為未開放，下一次排程會再檢查，不會錯過。）"""
+    return bool(crawler.get_course(year, semester, PROBE_WEEK))
 
 
 def write_github_output(name, value):

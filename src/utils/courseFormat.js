@@ -1,6 +1,6 @@
 // 課程資料的顯示格式與比對用的純函式
 
-import { isValidCourseDetail } from './courseTime.js'
+import { getTimeSegments, isValidCourseDetail } from './courseTime.js'
 
 export const semesterLabel = (semester) => {
   const value = String(semester)
@@ -9,13 +9,70 @@ export const semesterLabel = (semester) => {
   return `第${semester}學期`
 }
 
+const DAY_NAMES = ['', '週一', '週二', '週三', '週四', '週五', '週六', '週日']
+
+export const hasPlace = (detail) => Boolean(detail?.place) && detail.place !== 'N/A'
+export const formatTeachers = (course) =>
+  Array.isArray(course.teacher) ? course.teacher.join('、') : course.teacher || ''
+
+// 一門課的上課時間顯示文字，例如 [{ text: '週一 5–7 節', place: '公1F16' }]；
+// 單雙週的課會加註（單週）／（雙週），完全沒有可用時間時回傳一筆「時間未定」
+export const formatCourseTimes = (course) => {
+  const segments = getTimeSegments(course)
+  if (segments.length === 0) return [{ text: '時間未定', place: '' }]
+  return segments.map((segment) => {
+    const first = segment.sessions[0]
+    const last = segment.sessions[segment.sessions.length - 1]
+    const range = first === last ? `${first}` : `${first}–${last}`
+    const week =
+      segment.time_category === 'O' ? '（單週）' : segment.time_category === 'E' ? '（雙週）' : ''
+    return {
+      text: `${DAY_NAMES[segment.courseTime] || ''} ${range} 節${week}`,
+      place: hasPlace(segment) ? segment.place : '',
+    }
+  })
+}
+
+// 課程類別（決定課表色塊的顏色）：通識、必修、選修；同一門課對不同系所有必有選時歸為 mixed
+const REQUIRED_CODES = ['必', '教必', '基']
+const ELECTIVE_CODES = ['選', '教選', '輔']
+export const courseKinds = [
+  { key: 'required', label: '必修' },
+  { key: 'elective', label: '選修' },
+  { key: 'general', label: '通識' },
+  { key: 'mixed', label: '必／選依系所而定' },
+]
+export const courseKind = (course) => {
+  const codes = [...new Set((course.compulsory || []).filter(Boolean))]
+  if (codes.includes('通')) return 'general'
+  if (codes.length > 0 && codes.every((code) => REQUIRED_CODES.includes(code))) return 'required'
+  if (codes.length > 0 && codes.every((code) => ELECTIVE_CODES.includes(code))) return 'elective'
+  return 'mixed'
+}
+
+// 列表上的小標籤：必選修別、限修人數、可加簽、英語授課、全學年
+const courseTags = (course) => {
+  const tags = []
+  const codes = [...new Set((course.compulsory || []).filter(Boolean))].slice(0, 3)
+  if (codes.length > 0) tags.push({ text: codes.join(' / '), kind: 'type' })
+  if (course.max_people && course.max_people !== '0')
+    tags.push({ text: `限 ${course.max_people} 人`, kind: 'plain' })
+  if (course.sign === '是') tags.push({ text: '可加簽', kind: 'plain' })
+  if ((course.language || '').startsWith('英語')) tags.push({ text: '英語授課', kind: 'plain' })
+  if (course.category === '全') tags.push({ text: '全學年', kind: 'plain' })
+  return tags
+}
+
 // 搜尋結果／已選課程列表共用的一列資料
 export const toListItem = (course) => ({
   courseID: course.courseID,
-  title: `${course.courseID} ${course.title?.ch ?? ''}`,
-  subtitle: `${course.teacher} | 學分 / 時數: ${course.credit} / ${course.hours}`,
+  name: course.title?.ch ?? '',
+  teacher: formatTeachers(course),
+  credit: course.credit,
+  hours: course.hours,
   department: course.department,
-  course_detail: course.course_detail || []
+  times: formatCourseTimes(course),
+  tags: courseTags(course),
 })
 
 // 某個開放修課系所（department_level.original）對應的必選修代碼
@@ -37,7 +94,7 @@ export const courseSignature = (course) =>
     teacher: course.teacher,
     credit: course.credit,
     hours: course.hours,
-    detail: (course.course_detail || []).map((d) => d.original)
+    detail: (course.course_detail || []).map((d) => d.original),
   })
 
 // 把課程摘要成一行文字，用於異動通知的「異動前 / 異動後」對照

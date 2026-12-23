@@ -1,39 +1,67 @@
 // 搜尋與篩選狀態；結果的衝堂標記由已選課程推導，已選課程改變時自動更新
 
 import { defineStore } from 'pinia'
-import { computed, ref, shallowRef } from 'vue'
-import { createEmptyFilters, matchesFilters, parseKeywords, matchesKeywords } from '@/utils/courseFilter'
+import { computed, ref, shallowRef, watch } from 'vue'
+import {
+  compareCourses,
+  createEmptyFilters,
+  matchesFilters,
+  matchesKeywords,
+  parseKeywords,
+  programOptions,
+} from '@/utils/courseFilter'
 import { hasTimeConflict } from '@/utils/courseTime'
 import { toListItem } from '@/utils/courseFormat'
 import { useCourseDataStore } from './courseData'
 import { useSelectionStore } from './selection'
+import { storageGet, storageSet } from '@/utils/storage'
 
 const PAGE_SIZE = 50
+const PROGRAM_KEY = 'programFilter'
+
+// 學制（大學部／進修／碩博…）通常每次都一樣，記在瀏覽器裡，下次不用重選
+const readSavedPrograms = () => {
+  try {
+    const saved = JSON.parse(storageGet(PROGRAM_KEY) || '[]')
+    return Array.isArray(saved) ? saved.filter((program) => programOptions.includes(program)) : []
+  } catch {
+    return []
+  }
+}
 
 export const useSearchStore = defineStore('search', () => {
   const courseData = useCourseDataStore()
   const selection = useSelectionStore()
 
   const keyword = ref('')
-  const filters = ref(createEmptyFilters())
-  const results = shallowRef([]) // 符合條件的原始課程資料，已依課號排序
+  const filters = ref({ ...createEmptyFilters(), programs: readSavedPrograms() })
+  const hideConflicts = ref(false) // 只列出不會和已選課程衝堂的課
+  const results = shallowRef([]) // 符合條件的原始課程資料，已依符合程度排序
   const hasSearched = ref(false)
   const undeterminedCount = ref(0) // 通過其他條件、但因上課時間未定而被時間篩選排除的課程數
   const visibleCount = ref(PAGE_SIZE)
 
-  const hasActiveFilters = computed(() => Object.values(filters.value).some((list) => list.length > 0))
-  const activeFilterCount = computed(() => Object.values(filters.value).reduce((n, list) => n + list.length, 0))
+  const hasActiveFilters = computed(
+    () => hideConflicts.value || Object.values(filters.value).some((list) => list.length > 0),
+  )
+  const activeFilterCount = computed(
+    () =>
+      Object.values(filters.value).reduce((n, list) => n + list.length, 0) +
+      (hideConflicts.value ? 1 : 0),
+  )
   const notFound = computed(() => hasSearched.value && results.value.length === 0)
   const hiddenCount = computed(() => Math.max(0, results.value.length - visibleCount.value))
 
-  // 一次只渲染 PAGE_SIZE 筆；與已選課程撞課的列標成紅色（不與自己比對）
+  // 一次只渲染 PAGE_SIZE 筆；conflictWith 列出與它衝堂的已選課程名稱（不與自己比對）
   const visibleResults = computed(() =>
     results.value.slice(0, visibleCount.value).map((course) => {
-      const conflict = selection.courses.some(
-        (selected) => selected.courseID !== course.courseID && hasTimeConflict(course, selected)
-      )
-      return { ...toListItem(course), color: conflict ? 'red' : '' }
-    })
+      const conflictWith = selection.courses
+        .filter(
+          (selected) => selected.courseID !== course.courseID && hasTimeConflict(course, selected),
+        )
+        .map((selected) => selected.title?.ch || selected.courseID)
+      return { ...toListItem(course), conflictWith }
+    }),
   )
 
   const message = computed(() => {
@@ -45,9 +73,11 @@ export const useSearchStore = defineStore('search', () => {
       }
       return text
     }
-    const filterText = activeFilterCount.value > 0 ? ` (已套用 ${activeFilterCount.value} 個篩選條件)` : ''
+    const filterText =
+      activeFilterCount.value > 0 ? ` (已套用 ${activeFilterCount.value} 個篩選條件)` : ''
     let text = `找到 ${results.value.length} 門課程${filterText}`
-    if (undeterminedCount.value > 0) text += `，另有 ${undeterminedCount.value} 門上課時間未定的課程未列出`
+    if (undeterminedCount.value > 0)
+      text += `，另有 ${undeterminedCount.value} 門上課時間未定的課程未列出`
     return text
   })
 
@@ -74,13 +104,48 @@ export const useSearchStore = defineStore('search', () => {
         if (verdict.reason === 'time-undetermined') undetermined += 1
         continue
       }
+      if (hideConflicts.value && !selection.isSelected(course.courseID)) {
+        if (selection.courses.some((selected) => hasTimeConflict(course, selected))) continue
+      }
       matched.push(course)
     }
-    matched.sort((a, b) => a.courseID.localeCompare(b.courseID))
+    matched.sort(compareCourses(keywords))
 
     results.value = matched
     undeterminedCount.value = undetermined
     hasSearched.value = true
+  }
+
+  watch(
+    () => filters.value.programs,
+    (programs) => storageSet(PROGRAM_KEY, JSON.stringify(programs)),
+    { deep: true },
+  )
+
+  // 邊打字邊搜尋：停止輸入一小段時間後自動執行；課程資料載入完成時也補跑一次
+  let debounceTimer = null
+  watch(keyword, () => {
+    clearTimeout(debounceTimer)
+    debounceTimer = setTimeout(run, 180)
+  })
+  watch(
+    () => courseData.isLoaded,
+    (loaded) => {
+      if (loaded) run()
+    },
+  )
+
+  // 「只看不衝堂」開著時，已選課程一變動，符合的課也會跟著變
+  watch(
+    () => selection.courses.length,
+    () => {
+      if (hideConflicts.value) run()
+    },
+  )
+
+  function toggleHideConflicts() {
+    hideConflicts.value = !hideConflicts.value
+    run()
   }
 
   function showMore() {
@@ -105,6 +170,7 @@ export const useSearchStore = defineStore('search', () => {
 
   function clearFilters() {
     filters.value = createEmptyFilters()
+    hideConflicts.value = false
     if (keyword.value.trim()) run()
     else reset()
   }
@@ -121,8 +187,23 @@ export const useSearchStore = defineStore('search', () => {
   }
 
   return {
-    keyword, filters, hasSearched, notFound, hiddenCount, visibleResults, message,
-    hasActiveFilters, activeFilterCount,
-    run, showMore, toggleFilter, removeFilter, clearFilters, addDepartment
+    keyword,
+    filters,
+    hideConflicts,
+    results,
+    hasSearched,
+    notFound,
+    hiddenCount,
+    visibleResults,
+    message,
+    hasActiveFilters,
+    activeFilterCount,
+    run,
+    showMore,
+    toggleHideConflicts,
+    toggleFilter,
+    removeFilter,
+    clearFilters,
+    addDepartment,
   }
 })

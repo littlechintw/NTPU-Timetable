@@ -1,301 +1,620 @@
 <template>
-  <div class="card">
-    <div class="card-header">
-      <h3>課表</h3>
-      <span class="mobile-scroll-hint">← 左右滑動 →</span>
-    </div>
-    <div class="card-body">
-      <div class="timetable">
-        <table class="timetable-table">
-          <thead>
-            <tr>
-              <th v-for="day in dayHeaders" :key="day" class="day-header">{{ day }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(row, rowIndex) in rows" :key="rowIndex">
-              <td
-                v-for="(cell, cellIndex) in row"
-                :key="cellIndex"
-                class="time-cell"
-                :style="{ backgroundColor: cell.color }"
-              >
-                <div class="cell-content" :class="{ conflict: cell.color === 'red' }">
-                  <div v-if="cell.show_title" class="time-info">
-                    <div class="time-period">{{ cell.title }}</div>
-                    <div class="time-range">{{ cell.subtitle }}</div>
-                  </div>
+  <div class="card timetable-card">
+    <ExportModal
+      v-if="exportOpen"
+      :grid-element="gridEl"
+      :row-count="rows.length"
+      :title="selection.active.name"
+      :subtitle="exportSubtitle"
+      @close="exportOpen = false"
+    />
+    <div class="tt-toolbar">
+      <button
+        class="btn btn-outline btn-sm timetable-switch"
+        data-tour="timetables"
+        title="切換、新增或重新命名已儲存的課表"
+        @click="$emit('timetables')"
+      >
+        <AppIcon name="folder" :size="14" />
+        <span class="timetable-name">{{ selection.active.name }}</span>
+        <span v-if="selection.timetables.length > 1" class="timetable-count">{{
+          selection.timetables.length
+        }}</span>
+        <AppIcon name="chevron" :size="13" />
+      </button>
+      <div class="tt-summary" data-tour="summary">
+        <strong>{{ selection.totalCredits }}</strong> 學分
+        <span class="dot">·</span>
+        <strong class="minor">{{ selection.totalHours }}</strong> 小時
+        <span class="dot">·</span>
+        {{ selection.courses.length }} 門課
+        <span v-if="conflictCount > 0" class="tag tag-danger">有衝堂</span>
+      </div>
 
-                  <div v-else-if="cell.show_chip" class="course-chips-cell">
-                    <div
-                      v-for="chip in cell.chip"
-                      :key="chip.courseID"
-                      class="course-chip"
-                      :style="{ backgroundColor: chip.color }"
-                      @click="$emit('open', chip.courseID)"
-                    >
-                      <div class="course-id">{{ chip.courseID }}</div>
-                      <div class="course-name">{{ chip.courseName }}</div>
-                    </div>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="tt-actions">
+        <button
+          class="toggle-chip"
+          :class="{ on: showWeekend }"
+          :disabled="layout.hasWeekend"
+          :aria-pressed="showWeekend"
+          :title="layout.hasWeekend ? '課表中有週末的課，固定顯示' : '顯示／隱藏週六、週日'"
+          @click="weekendPinned = !weekendPinned"
+        >
+          週末
+        </button>
+        <button
+          class="toggle-chip"
+          :class="{ on: showEvening }"
+          :disabled="layout.hasEvening"
+          :aria-pressed="showEvening"
+          :title="layout.hasEvening ? '課表中有晚上的課，固定顯示' : '顯示／隱藏晚上第 10～13 節'"
+          @click="eveningPinned = !eveningPinned"
+        >
+          晚上
+        </button>
+        <span class="divider"></span>
+        <button
+          class="btn btn-outline btn-sm"
+          data-tour="share"
+          :disabled="selection.courses.length === 0"
+          @click="$emit('share')"
+        >
+          <AppIcon name="link" :size="14" /> <span class="action-label">分享連結</span>
+        </button>
+        <button
+          class="btn btn-outline btn-sm"
+          data-tour="export"
+          :disabled="selection.courses.length === 0"
+          @click="exportOpen = true"
+        >
+          <AppIcon name="download" :size="14" />
+          <span class="action-label">存成圖片</span>
+        </button>
       </div>
     </div>
+
+    <div class="tt-scroll">
+      <div ref="gridEl" class="tt-grid" :style="gridStyle" data-tour="timetable">
+        <div class="tt-corner" style="grid-row: 1; grid-column: 1"></div>
+        <div
+          v-for="(column, index) in columns"
+          :key="column.day"
+          class="tt-day"
+          :class="{ today: column.day === today }"
+          :style="{ gridRow: 1, gridColumn: index + 2 }"
+        >
+          {{ column.label }}
+        </div>
+
+        <template v-for="(period, row) in rows" :key="period.label">
+          <div
+            class="tt-time"
+            :class="{ noon: period.noon }"
+            :style="{ gridRow: row + 2, gridColumn: 1 }"
+          >
+            <span class="tt-period">{{ period.label }}</span>
+            <span class="tt-clock">{{ period.start }}</span>
+            <span class="tt-clock tt-clock-end">{{ period.end }}</span>
+          </div>
+          <div
+            v-for="(column, index) in columns"
+            :key="period.label + column.day"
+            class="tt-cell"
+            :class="{ noon: period.noon }"
+            :style="{ gridRow: row + 2, gridColumn: index + 2 }"
+          ></div>
+        </template>
+
+        <div
+          v-for="block in visibleBlocks"
+          :key="block.key"
+          class="tt-block"
+          :class="[`kind-${block.kind}`, { preview: block.preview, conflict: block.conflict }]"
+          :style="blockStyle(block)"
+          :title="
+            block.preview
+              ? ''
+              : `${block.courseID} ${block.name}${block.place ? '｜' + block.place : ''}`
+          "
+          @click="!block.preview && $emit('open', block.courseID)"
+        >
+          <div class="tt-block-name">{{ block.name }}</div>
+          <div v-if="block.place || block.week" class="tt-block-place">
+            {{ [block.week, block.place].filter(Boolean).join(' ') }}
+          </div>
+          <button
+            v-if="!block.preview"
+            class="tt-block-remove"
+            data-html2canvas-ignore
+            :aria-label="`移除 ${block.name}`"
+            title="從課表移除"
+            @click.stop="actions.remove(block.courseID)"
+          >
+            ×
+          </button>
+        </div>
+
+        <div v-if="selection.courses.length === 0 && !ui.previewCourse" class="tt-empty">
+          <div class="tt-empty-icon"><AppIcon name="calendar" :size="30" /></div>
+          <p class="tt-empty-title">課表還是空的</p>
+          <p>搜尋課程後按「加入」，課就會排進來；時間重疊會以紅框提醒。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tt-note tt-legend">
+      <span v-for="kind in courseKinds" :key="kind.key" class="legend-item">
+        <span class="legend-swatch" :class="`kind-${kind.key}`"></span>{{ kind.label }}
+      </span>
+      <span class="legend-item"><span class="legend-swatch legend-conflict"></span>衝堂</span>
+    </div>
+    <p v-if="untimedCourses.length > 0" class="tt-note">
+      <AppIcon name="clock" :size="13" /> 時間未定、未顯示在課表上：{{ untimedCourses.join('、') }}
+    </p>
+    <p class="tt-note tt-reminder">
+      <AppIcon name="alert" :size="13" />
+      非官方工具，這裡只是試排，排好後請記得到學校選課系統正式選課。
+    </p>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { buildTimetableRows, darkPalette, dayHeaders, lightPalette } from '@/utils/timetable'
+import AppIcon from '@/components/AppIcon.vue'
+import { computed, ref } from 'vue'
+import ExportModal from './ExportModal.vue'
+import { useCourseActions } from '@/composables/courseActions'
+import { useSelectionStore } from '@/stores/selection'
+import { useUiStore } from '@/stores/ui'
+import { hasAnyValidTime, periods } from '@/utils/courseTime'
+import { courseKinds } from '@/utils/courseFormat'
+import { buildTimetableBlocks, weekdayColumns, weekendColumns } from '@/utils/timetable'
 
-const props = defineProps({
-  courses: { type: Array, default: () => [] }, // 已選課程（含 index）
-  dark: { type: Boolean, default: false }
+defineEmits(['open', 'share', 'timetables'])
+
+const selection = useSelectionStore()
+const ui = useUiStore()
+const actions = useCourseActions()
+
+const gridEl = ref(null)
+const exportOpen = ref(false) // 「存成圖片」視窗
+
+// 週末與晚上節次預設收起來讓課表更寬鬆；課表（或預覽）用到時自動顯示，也可以手動固定顯示
+const weekendPinned = ref(false)
+const eveningPinned = ref(false)
+
+const layout = computed(() => buildTimetableBlocks(selection.courses, ui.previewCourse))
+
+const showWeekend = computed(() => weekendPinned.value || layout.value.hasWeekend)
+const showEvening = computed(() => eveningPinned.value || layout.value.hasEvening)
+
+const columns = computed(() =>
+  showWeekend.value ? [...weekdayColumns, ...weekendColumns] : weekdayColumns,
+)
+const rows = computed(() =>
+  showEvening.value ? periods : periods.filter((period) => !period.evening),
+)
+
+const columnOfDay = computed(
+  () => new Map(columns.value.map((column, index) => [column.day, index])),
+)
+const visibleBlocks = computed(() =>
+  layout.value.blocks.filter((block) => columnOfDay.value.has(block.day)),
+)
+const conflictCount = computed(
+  () => layout.value.blocks.filter((b) => b.conflict && !b.preview).length,
+)
+
+const untimedCourses = computed(() =>
+  selection.courses
+    .filter((course) => !hasAnyValidTime(course))
+    .map((course) => course.title?.ch || course.courseID),
+)
+
+// 今天星期幾（1=週一 … 7=週日），用來標示今天的欄位
+const today = new Date().getDay() || 7
+
+const gridStyle = computed(() => ({
+  gridTemplateColumns: `var(--tt-time-w) repeat(${columns.value.length}, minmax(0, 1fr))`,
+  gridTemplateRows: `auto repeat(${rows.value.length}, minmax(var(--tt-row-h), auto))`,
+}))
+
+const blockStyle = (block) => ({
+  gridColumn: columnOfDay.value.get(block.day) + 2,
+  gridRow: `${block.rowStart + 2} / ${block.rowEnd + 3}`,
+  width: `calc(${100 / block.lanes}% - 4px)`,
+  marginLeft: `calc(${(100 / block.lanes) * block.lane}% + 2px)`,
 })
-defineEmits(['open'])
 
-const rows = computed(() => buildTimetableRows(props.courses, props.dark ? darkPalette : lightPalette))
+const exportSubtitle = computed(
+  () =>
+    `${selection.totalCredits} 學分 · ${selection.totalHours} 小時 · ${selection.courses.length} 門課`,
+)
 </script>
 
 <style scoped>
-.card-body {
-  padding: 1rem;
+.timetable-card {
+  --tt-time-w: 68px;
+  --tt-row-h: 46px;
+  --tt-line: var(--border);
 }
 
-.mobile-scroll-hint {
-  background: var(--brand-tint-strong);
-  color: var(--brand-2);
-  padding: 0.3rem 0.6rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  display: none; /* 只在手機上顯示 */
-}
-
-.dark-mode .mobile-scroll-hint {
-  background: rgba(108, 99, 214, 0.22) !important;
-  color: #d8d3f5 !important;
-}
-
-.timetable {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: var(--radius-md);
-  max-width: 100%;
-  box-shadow: 0 0 0 1px #e0e0e0; /* 以 box-shadow 作為外框 */
-}
-
-.timetable-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 800px;
-  table-layout: fixed;
-  border: none;
-}
-
-.dark-mode .timetable {
-  box-shadow: 0 0 0 1px #4a5568;
-}
-
-.dark-mode .timetable-table {
-  background: #2d3748;
-}
-
-/* 標頭用素色，讓課程色塊當視覺焦點 */
-.day-header {
-  background: #f8f9fc;
-  color: #3a3f52;
-  padding: 0.8rem;
-  text-align: center;
-  font-weight: 700;
-  font-size: 0.9rem;
-  border: none;
-  border-bottom: 2px solid var(--brand-tint-strong);
-}
-
-.day-header:first-child {
-  background: #eef0f6;
-  color: #6b7280;
-  font-weight: 600;
-}
-
-.dark-mode .day-header {
-  background: #232735 !important;
-  color: #e2e8f0 !important;
-  border-bottom: 2px solid rgba(108, 99, 214, 0.3) !important;
-}
-
-.dark-mode .day-header:first-child {
-  background: #1a1d29 !important;
-  color: #9aa1b5 !important;
-}
-
-.time-cell {
-  border: none;
-  padding: 0;
-  vertical-align: top;
-  width: 12.5%;
-  border-bottom: 1px solid #e0e0e0; /* 只保留底邊框作為水平分隔 */
-}
-
-.time-cell:first-child {
-  background-color: #f8f9fa;
-}
-
-.dark-mode .time-cell {
-  background: #2d3748 !important;
-  border-bottom: 1px solid #4a5568 !important;
-}
-
-.dark-mode .time-cell:first-child {
-  background-color: #1a202c !important;
-}
-
-.cell-content {
-  min-height: 60px;
+.tt-toolbar {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  padding: 0.5rem;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.cell-content.conflict {
-  background-color: #ffebee;
-  border: 2px solid #f44336;
+.timetable-switch {
+  flex-shrink: 0;
+  max-width: 12rem;
 }
 
-.dark-mode .cell-content.conflict {
-  background-color: #5d2a2a !important;
-  border: 2px solid #ef5350 !important;
-}
-
-.dark-mode .cell-content.conflict .course-chip {
-  background-color: #7d4f4f !important;
-  color: #ffcccb !important;
-  border: 1px solid #ef5350 !important;
-}
-
-.time-info {
-  text-align: center;
-}
-
-.time-period {
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.time-range {
-  font-size: 0.75rem;
-  color: #666;
-  margin-top: 0.2rem;
-}
-
-.dark-mode .time-range {
-  color: #cbd5e0 !important;
-}
-
-.course-chips-cell {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  justify-content: center;
-}
-
-.course-chip {
-  padding: 0.4rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  max-width: 90px;
-  overflow: hidden;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
-}
-
-/* 深色模式只調整文字／邊框，背景維持各課程自己的顏色（見 darkPalette），才保有辨識度 */
-.dark-mode .course-chip {
-  color: #e2e8f0 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-}
-
-.course-chip:hover {
-  transform: translateY(-1px) scale(1.05);
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.22);
-}
-
-.course-id {
-  font-size: 0.65rem;
-  opacity: 0.8;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.dark-mode .course-id {
-  color: #cbd5e0 !important;
-  opacity: 0.9 !important;
-}
-
-.course-name {
-  font-size: 0.7rem;
-  font-weight: 400;
-  line-height: 1.1;
+.timetable-name {
   overflow: hidden;
   text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.timetable-count {
+  min-width: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--brand-tint-strong);
+  color: var(--brand-text);
+  font-size: 0.7rem;
+  line-height: 1.15rem;
+}
+
+.tt-summary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-2);
   white-space: nowrap;
 }
 
-.dark-mode .course-name {
-  color: #e2e8f0 !important;
+.tt-summary strong {
+  font-size: 1.25rem;
+  color: var(--brand-text);
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 768px) {
-  .mobile-scroll-hint {
-    display: inline-block;
+.tt-summary strong.minor {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.dot {
+  color: var(--text-3);
+}
+
+.tt-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.divider {
+  width: 1px;
+  height: 1.3rem;
+  background: var(--border);
+  margin: 0 0.15rem;
+}
+
+.toggle-chip {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.toggle-chip.on {
+  background: var(--brand-tint);
+  border-color: var(--brand-tint-strong);
+  color: var(--brand-text);
+  font-weight: 600;
+}
+
+.toggle-chip:disabled {
+  cursor: default;
+}
+
+.tt-scroll {
+  overflow-x: auto;
+}
+
+.tt-grid {
+  position: relative;
+  display: grid;
+  background: var(--surface);
+}
+
+.tt-corner,
+.tt-day {
+  position: sticky;
+  top: 0;
+  padding: 0.5rem 0;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--tt-line);
+}
+
+.tt-day.today {
+  color: var(--brand-text);
+  box-shadow: inset 0 -2px 0 var(--brand-1);
+}
+
+.tt-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--tt-line);
+  border-right: 1px solid var(--tt-line);
+  line-height: 1.15;
+}
+
+.tt-period {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tt-clock {
+  font-size: 0.65rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.tt-clock-end {
+  display: none;
+}
+
+.tt-cell {
+  border-bottom: 1px solid var(--tt-line);
+  border-right: 1px solid var(--tt-line);
+}
+
+.tt-cell.noon,
+.tt-time.noon {
+  background: var(--surface-2);
+}
+
+.tt-time.noon .tt-period {
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.tt-block {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  margin-bottom: 3px;
+  padding: 0.3rem 0.4rem;
+  border-radius: 7px;
+  border-left: 4px solid var(--kind-accent);
+  background: var(--kind-bg);
+  color: var(--kind-text);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  transition: filter 0.12s ease;
+}
+
+/* 色塊顏色依課程類別區分（顏色變數定義在 App.vue，深淺色模式各一組） */
+.kind-required {
+  --kind-bg: var(--kind-required-bg);
+  --kind-accent: var(--kind-required-accent);
+}
+
+.kind-elective {
+  --kind-bg: var(--kind-elective-bg);
+  --kind-accent: var(--kind-elective-accent);
+}
+
+.kind-general {
+  --kind-bg: var(--kind-general-bg);
+  --kind-accent: var(--kind-general-accent);
+}
+
+.kind-mixed {
+  --kind-bg: var(--kind-mixed-bg);
+  --kind-accent: var(--kind-mixed-accent);
+}
+
+.tt-block:hover {
+  filter: brightness(1.05);
+}
+
+.tt-block-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tt-block-place {
+  margin-top: 0.1rem;
+  font-size: 0.7rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.tt-block.conflict {
+  outline: 2px solid var(--danger);
+  outline-offset: -2px;
+}
+
+.tt-block.preview {
+  background: var(--surface-3);
+  color: var(--text);
+  border: 2px dashed var(--brand-1);
+  box-shadow: none;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tt-block.preview.conflict {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger);
+  outline: none;
+}
+
+.tt-block-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.tt-block:hover .tt-block-remove,
+.tt-block-remove:focus-visible {
+  opacity: 1;
+}
+
+.tt-block-remove:hover {
+  background: var(--danger);
+}
+
+/* 觸控裝置沒有滑鼠停留：點色塊開啟課程資訊，在那裡移除 */
+@media (hover: none) {
+  .tt-block-remove {
+    display: none;
+  }
+}
+
+.tt-empty {
+  position: absolute;
+  inset: 2.2rem 0 0 var(--tt-time-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+.tt-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--brand-tint);
+  color: var(--brand-text);
+}
+
+.tt-empty-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tt-note {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.78rem;
+  color: var(--text-2);
+  border-top: 1px solid var(--border);
+}
+
+.tt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-swatch {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 4px;
+  background: var(--kind-bg);
+  border-left: 3px solid var(--kind-accent);
+}
+
+.legend-conflict {
+  background: transparent;
+  border: 2px solid var(--danger);
+}
+
+.tt-reminder {
+  color: var(--warning-text);
+  background: var(--warning-bg);
+}
+
+@media (min-width: 1025px) {
+  .tt-clock-end {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .timetable-card {
+    --tt-time-w: 38px;
+    --tt-row-h: 50px;
   }
 
-  .card-body {
-    padding: 0.5rem;
+  .tt-clock {
+    font-size: 0.58rem;
   }
 
-  .timetable {
-    border-radius: 4px;
-    margin: 0;
-  }
-
-  .timetable-table {
-    font-size: 0.8rem;
-    min-width: 700px;
-  }
-
-  .course-chip {
+  .tt-block {
+    padding: 0.2rem 0.25rem;
     font-size: 0.7rem;
-    padding: 0.2rem 0.4rem;
-    max-width: 80px;
+    border-radius: 5px;
   }
 
-  .day-header {
-    padding: 0.6rem 0.3rem;
-    font-size: 0.9rem;
+  .tt-block-place {
+    font-size: 0.62rem;
   }
 
-  .cell-content {
-    min-height: 50px;
-    padding: 0.3rem;
+  .divider {
+    display: none;
   }
 
-  .time-period {
-    font-size: 0.9rem;
+  /* 手機寬度不夠時按鈕換到第二列，保留文字標籤，不用只有圖示的按鈕 */
+  .tt-toolbar {
+    flex-wrap: wrap;
   }
 
-  .time-range {
-    font-size: 0.7rem;
+  .tt-actions {
+    flex: 1 1 100%;
+    justify-content: flex-end;
   }
 }
 </style>

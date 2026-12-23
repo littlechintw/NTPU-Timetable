@@ -1,129 +1,213 @@
 <template>
-  <div class="course-item" :class="color ? `bg-${color}` : ''" @click="$emit('open')">
-    <button class="status-btn" :class="selected ? 'red' : 'blue'" @click.stop="$emit('toggle')">
-      {{ selected ? '×' : '+' }}
-    </button>
-
-    <div class="course-content">
-      <div class="course-title-text">{{ item.title }}</div>
-      <div v-if="showDepartment" class="course-subtitle">{{ item.department }}</div>
-      <div class="course-subtitle">{{ item.subtitle }}</div>
-      <template v-if="showDetails">
-        <div v-for="detail in item.course_detail" :key="detail.original" class="course-detail">
-          {{ detail.original }}
-        </div>
-      </template>
+  <div
+    class="course-item"
+    :class="{ conflict: hasConflict, selected }"
+    role="button"
+    tabindex="0"
+    @click="$emit('open')"
+    @keyup.enter="$emit('open')"
+    @mouseenter="$emit('hover', true)"
+    @mouseleave="$emit('hover', false)"
+  >
+    <div class="course-main">
+      <div class="course-title">
+        <span class="course-name">{{ item.name }}</span>
+        <span class="course-id">{{ item.courseID }}</span>
+      </div>
+      <div class="course-meta">
+        {{ item.teacher || '教師未定' }} · {{ item.credit }} 學分<span v-if="item.department">
+          · {{ item.department }}</span
+        >
+      </div>
+      <div v-for="(time, index) in item.times" :key="index" class="course-time">
+        <span><AppIcon name="clock" :size="13" /> {{ time.text }}</span>
+        <span v-if="time.place" class="course-place"
+          ><AppIcon name="pin" :size="13" /> {{ time.place }}</span
+        >
+      </div>
+      <div class="course-tags">
+        <span v-if="hasConflict" class="tag tag-danger"
+          >衝堂：{{ item.conflictWith.join('、') }}</span
+        >
+        <span
+          v-for="tag in item.tags"
+          :key="tag.text"
+          class="tag"
+          :class="{ 'tag-type': tag.kind === 'type' }"
+        >
+          {{ tag.text }}
+        </span>
+      </div>
     </div>
+
+    <button
+      class="toggle-btn"
+      :class="selected ? (removeStyle ? 'remove' : 'added') : 'add'"
+      :aria-label="selected ? `移除 ${item.name}` : `加入 ${item.name}`"
+      :title="selected ? '從課表移除' : '加入課表'"
+      @click.stop="$emit('toggle')"
+    >
+      <template v-if="!selected"><AppIcon name="plus" :size="14" /> 加入</template>
+      <template v-else-if="removeStyle">移除</template>
+      <template v-else>
+        <span class="when-idle"><AppIcon name="check" :size="14" /> 已加入</span>
+        <span class="when-hover">移除</span>
+      </template>
+    </button>
   </div>
 </template>
 
 <script setup>
-defineProps({
-  item: { type: Object, required: true }, // { courseID, title, subtitle, department, course_detail }
+import AppIcon from '@/components/AppIcon.vue'
+import { computed } from 'vue'
+
+const props = defineProps({
+  // { courseID, name, teacher, credit, department, times, tags, conflictWith? }
+  item: { type: Object, required: true },
   selected: { type: Boolean, default: false },
-  color: { type: String, default: '' }, // 'red' 衝堂、'orange' 查無資料
-  showDepartment: { type: Boolean, default: false },
-  showDetails: { type: Boolean, default: false }
+  removeStyle: { type: Boolean, default: false }, // 已選課程清單：按鈕直接顯示「移除」
 })
-defineEmits(['open', 'toggle'])
+defineEmits(['open', 'toggle', 'hover'])
+
+const hasConflict = computed(() => (props.item.conflictWith || []).length > 0)
 </script>
 
 <style scoped>
 .course-item {
   display: flex;
-  gap: 0.8rem;
-  padding: 0.8rem;
-  border-bottom: 1px solid #f0f0f0;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.12s ease;
 }
 
-.dark-mode .course-item {
-  border-bottom: 1px solid #4a5568 !important;
-  color: #e2e8f0 !important;
+.course-item:hover,
+.course-item:focus-visible {
+  background: var(--surface-2);
+  outline: none;
 }
 
-.course-item:hover {
-  background-color: #f8f9fa;
+.course-item.selected {
+  border-left-color: var(--brand-1);
 }
 
-.dark-mode .course-item:hover {
-  background-color: #4a5568 !important;
+.course-item.conflict {
+  border-left-color: var(--danger);
 }
 
-.bg-orange { background-color: #fff3cd; }
-
-.dark-mode .bg-orange {
-  background-color: #744210 !important;
-  color: #fbb040 !important;
-}
-
-/* 與已選課程時間衝突：柔和的紅色提示，呼應課表上的衝突樣式 */
-.bg-red {
-  background-color: #ffebee;
-  border-left: 3px solid #f44336;
-}
-
-.dark-mode .bg-red {
-  background-color: #5d2a2a !important;
-  border-left: 3px solid #ef5350 !important;
-  color: #ffcdd2 !important;
-}
-
-.status-btn {
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 16px;
-  flex-shrink: 0;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.status-btn:hover {
-  transform: scale(1.08);
-  box-shadow: var(--shadow-sm);
-}
-
-.status-btn.blue { background: var(--brand-1); color: white; }
-.status-btn.red { background: var(--danger); color: white; }
-
-.dark-mode .status-btn.blue {
-  background: var(--brand-1) !important;
-  color: #f7fafc !important;
-}
-.dark-mode .status-btn.red {
-  background: var(--danger-strong) !important;
-  color: #e2e8f0 !important;
-}
-
-.course-content {
+.course-main {
   flex: 1;
+  min-width: 0;
 }
 
-.course-title-text {
-  font-weight: 500;
-  margin-bottom: 0.3rem;
-}
-
-.course-subtitle {
-  font-size: 0.85rem;
-  color: #666;
+.course-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.45rem;
   margin-bottom: 0.2rem;
 }
 
-.dark-mode .course-subtitle {
-  color: #cbd5e0 !important;
+.course-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
 }
 
-.course-detail {
+.course-id {
+  font-size: 0.72rem;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.course-meta,
+.course-time {
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-2);
+  line-height: 1.5;
 }
 
-.dark-mode .course-detail {
-  color: #a0aec0 !important;
+.course-time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
+}
+
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+}
+
+.course-tags:empty {
+  display: none;
+}
+
+.toggle-btn {
+  flex-shrink: 0;
+  min-width: 4.6rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--brand-1);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.toggle-btn.add {
+  background: var(--brand-1);
+  color: #fff;
+}
+
+.toggle-btn.add:hover {
+  filter: brightness(1.1);
+}
+
+.toggle-btn.added {
+  background: var(--brand-tint);
+  color: var(--brand-text);
+  border-color: var(--brand-tint-strong);
+}
+
+.toggle-btn.remove,
+.toggle-btn.added:hover {
+  background: transparent;
+  color: var(--danger-text);
+  border-color: var(--danger-text);
+}
+
+.toggle-btn.remove:hover {
+  background: var(--danger-bg);
+}
+
+.when-hover,
+.toggle-btn.added:hover .when-idle {
+  display: none;
+}
+
+.toggle-btn.added:hover .when-hover {
+  display: inline;
+}
+
+/* 觸控裝置沒有滑鼠停留，不要讓「已加入」卡在停留樣式 */
+@media (hover: none) {
+  .toggle-btn.added:hover {
+    background: var(--brand-tint);
+    color: var(--brand-text);
+    border-color: var(--brand-tint-strong);
+  }
+  .toggle-btn.added:hover .when-idle {
+    display: inline;
+  }
+  .toggle-btn.added:hover .when-hover {
+    display: none;
+  }
 }
 </style>
