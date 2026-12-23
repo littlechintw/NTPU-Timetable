@@ -1,130 +1,187 @@
-/* 首頁各元件共用的基本樣式：卡片、按鈕、標籤。
-   深色模式的規則用 !important 蓋過 App.vue 全域的元素文字顏色規則。 */
+/* 首頁各元件共用的基本樣式：卡片、按鈕、標籤。顏色一律取自 App.vue 定義的變數。 */
 
-/* 卡片 */
 .card {
-  background: white;
-  border: 1px solid rgba(15, 23, 42, 0.05);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: box-shadow 0.2s ease;
 }
 
-.dark-mode .card {
-  background: #2d3748 !important;
-  border: 1px solid #4a5568;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-.card-header {
-  background: var(--brand-tint);
-  color: var(--brand-2);
-  padding: 0.8rem 1.1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--brand-tint-strong);
-}
-
-.dark-mode .card-header {
-  background: rgba(108, 99, 214, 0.12) !important;
-  color: #c9c2f0 !important;
-  border-bottom: 1px solid #4a5568;
-}
-
-.card-header h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.card-body {
-  padding: 1rem;
-}
-
-.dark-mode .card-body {
-  background: #2d3748 !important;
-  color: #e2e8f0;
-}
-
-/* 按鈕 */
 .btn {
-  padding: 0.6rem 1rem;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
   text-decoration: none;
-  display: inline-block;
-  text-align: center;
-  font-size: 0.9rem;
-  transition: all 0.2s;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    filter 0.15s ease;
 }
 
 .btn:active {
   transform: translateY(1px);
 }
 
-.btn-primary { background: var(--brand-1); color: white; }
-.btn-primary:hover { filter: brightness(1.1); box-shadow: var(--shadow-sm); }
-.dark-mode .btn-primary {
-  background: var(--brand-1) !important;
-  color: #f7fafc !important;
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.btn-info { background: #17a2b8; color: white; }
-.btn-info:hover { background: #138496; }
-.dark-mode .btn-info {
-  background: #138496 !important;
-  color: #e2e8f0 !important;
+.btn:focus-visible,
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--brand-ring);
 }
 
-.btn-danger { background: var(--danger); color: white; }
-.btn-danger:hover { background: var(--danger-strong); }
-.dark-mode .btn-danger {
-  background: var(--danger-strong) !important;
-  color: #e2e8f0 !important;
+.btn-primary {
+  background: var(--brand-1);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
 }
 
 .btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.btn-ghost {
   background: transparent;
-  color: #666;
-  border: 1px solid #ddd;
+  color: var(--text-2);
 }
-.btn-outline:hover { background: #f5f5f5; }
-.dark-mode .btn-outline {
-  color: #cbd5e0 !important;
-  border: 1px solid #666 !important;
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--text);
 }
-.dark-mode .btn-outline:hover { background: #4a5568 !important; }
 
-.btn-full { width: 100%; margin-top: 1rem; }
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger-text);
+}
+.btn-danger-ghost:hover:not(:disabled) {
+  background: var(--danger-bg);
+}
 
-/* 標籤 */
-.chip {
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-strong);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.tag {
   display: inline-block;
-  padding: 0.3rem 0.8rem;
-  margin: 0.2rem;
-  background: #e0e0e0;
-  border-radius: 16px;
-  font-size: 0.85rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  background: var(--surface-3);
+  color: var(--text-2);
+  white-space: nowrap;
 }
 
-.dark-mode .chip {
-  background: #4a5568 !important;
-  color: #e2e8f0 !important;
+.tag-type {
+  background: var(--brand-tint-strong);
+  color: var(--brand-text);
+  font-weight: 600;
 }
 
-.chip-green { background: #81c784; color: white; }
-.chip-blue { background: #64b5f6; color: white; }
-
-.dark-mode .chip-green {
-  background: #68b26f !important;
-  color: #000 !important;
-}
-.dark-mode .chip-blue {
-  background: #5a9fd4 !important;
-  color: #000 !important;
+.tag-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-weight: 600;
+  white-space: normal;
 }
 
-.text-center { text-align: center; }
+.tag-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+/* 色塊顏色依課程類別區分（顏色變數定義在 App.vue，深淺色模式各一組） */
+.kind-required {
+  --kind-bg: var(--kind-required-bg);
+  --kind-accent: var(--kind-required-accent);
+}
+
+.kind-elective {
+  --kind-bg: var(--kind-elective-bg);
+  --kind-accent: var(--kind-elective-accent);
+}
+
+.kind-general {
+  --kind-bg: var(--kind-general-bg);
+  --kind-accent: var(--kind-general-accent);
+}
+
+.kind-mixed {
+  --kind-bg: var(--kind-mixed-bg);
+  --kind-accent: var(--kind-mixed-accent);
+}
+
+/* 視窗裡的文字輸入框（課表名稱等） */
+.text-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 1rem;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--brand-1);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+/* 分段按鈕：幾個選項裡選一個 */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.8rem;
+  border: none;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: none;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  color: var(--brand-text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}

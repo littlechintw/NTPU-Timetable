@@ -1,140 +1,150 @@
 <template>
-  <div id="app" :class="{ 'dark-mode': isDarkMode }">
-    <!-- 頂部導航欄 -->
+  <div id="app">
     <nav class="top-navbar">
       <div class="navbar-content">
         <div class="brand">
           <h1 class="app-title">北大課程試排</h1>
-          <div
-            class="brand-subtitle tooltip-container"
-            @mouseenter="showTooltip = true"
-            @mouseleave="showTooltip = false"
+          <span
+            class="unofficial-tag"
+            title="此網站非北大官方網站，僅供試排參考，請以學校選課系統為準"
+            >非官方</span
           >
-            <span class="brand-tag">NTPU</span>
-            <span>非官方課程試排工具</span>
-            <div class="custom-tooltip" v-show="showTooltip">
-              此網頁非北大官方網站，資料來源為北大官網，但不可保證完全正確
-            </div>
-          </div>
+          <span class="semester-info" title="目前顯示的學期">{{ semesterInfo }}</span>
         </div>
         <div class="navbar-controls">
-          <button
-            class="theme-toggle-btn"
-            @click="toggleDarkMode"
-            :title="isDarkMode ? '切換至淺色模式' : '切換至深色模式'"
-          >
-            <span class="theme-icon">{{ isDarkMode ? '☀️' : '🌙' }}</span>
-            {{ isDarkMode ? '淺色' : '深色' }}
+          <button class="nav-btn" data-tour="help" @click="ui.openHelp()">
+            <AppIcon name="help" :size="18" />
+            <span class="nav-label">使用說明</span>
           </button>
-          <span class="navbar-divider">·</span>
-          <span class="semester-info">{{ semesterInfo || '載入中...' }}</span>
+          <button
+            class="nav-btn"
+            data-tour="theme"
+            :title="isDarkMode ? '切換至淺色模式' : '切換至深色模式'"
+            @click="toggleDarkMode"
+          >
+            <AppIcon :name="isDarkMode ? 'sun' : 'moon'" :size="18" />
+            <span class="nav-label">{{ isDarkMode ? '淺色' : '深色' }}</span>
+          </button>
         </div>
       </div>
     </nav>
 
-    <RouterView />
-    
-    <!-- 底部版權資訊 -->
+    <HomeView />
+
     <footer class="app-footer">
-      <div class="footer-content">
-        <div class="footer-left">
-          <p>&copy; {{ new Date().getFullYear() }} <a href="https://littlechin.tw" target="_blank" rel="noopener noreferrer">littlechin.tw</a>. All Rights Reserved.</p>
-        </div>
-        <div class="footer-right">
-          
-        </div>
-      </div>
+      <p>
+        非北大官方網站，資料來源為北大課程查詢系統，不保證完全正確 · &copy;
+        {{ new Date().getFullYear() }}
+        <a href="https://littlechin.tw" target="_blank" rel="noopener noreferrer">littlechin.tw</a>
+      </p>
+      <p v-if="analyticsEnabled" class="footer-note">
+        本站使用 Google Analytics
+        統計匿名的使用情況（例如哪些功能被使用），用來改善介面；不會記錄你的課表內容或搜尋關鍵字。
+      </p>
     </footer>
+
+    <ToastHost />
   </div>
 </template>
 
-<script setup>
-import { RouterView } from 'vue-router'
-import { ref, onMounted, provide } from 'vue'
+<script setup lang="ts">
+import { analyticsEnabled, track } from '@/utils/analytics'
+import AppIcon from '@/components/AppIcon.vue'
+import { onMounted, ref } from 'vue'
+import ToastHost from '@/components/ToastHost.vue'
+import HomeView from '@/views/HomeView.vue'
+import { useUiStore } from '@/stores/ui'
+import { semesterLabel } from '@/utils/courseFormat'
+import { STORAGE_KEYS, storageGet, storageSet } from '@/utils/storage'
 
-// 黑暗模式狀態（提供給子路由頁面，避免各自維護一份、再靠 DOM 觀察同步）
+const ui = useUiStore()
+
+// 深色模式：在 body 加上 dark-mode class，所有顏色變數跟著切換
 const isDarkMode = ref(false)
-provide('isDarkMode', isDarkMode)
 
-// 學年學期資訊
-const semesterInfo = ref('載入中...')
+const semesterInfo = ref('')
 
-// Tooltip 顯示狀態
-const showTooltip = ref(false)
-
-// 載入學年學期資訊
 const loadSemesterInfo = async () => {
   try {
     const response = await fetch('/config.json')
-    if (response.ok) {
-      const config = await response.json()
-      const year = config.year
-      const semester = config.semester
-      
-      // 轉換學期數字為中文
-      const semesterText = semester === 1 ? '上學期' : semester === 2 ? '下學期' : `第${semester}學期`
-      
-      semesterInfo.value = `${year} 學年 ${semesterText}`
-    } else {
-      console.error('無法載入 config.json:', response.status)
-      semesterInfo.value = '學期資訊載入失敗'
-    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const config = (await response.json()) as { year: string; semester: string }
+    semesterInfo.value = `${config.year} 學年 ${semesterLabel(config.semester)}`
   } catch (error) {
     console.error('載入學期資訊時發生錯誤:', error)
-    semesterInfo.value = '學期資訊載入失敗'
+    semesterInfo.value = ''
   }
 }
 
-// 切換黑暗模式
+const applyTheme = () => {
+  document.body.classList.toggle('dark-mode', isDarkMode.value)
+}
+
 const toggleDarkMode = () => {
   isDarkMode.value = !isDarkMode.value
-  localStorage.setItem('darkMode', isDarkMode.value.toString())
-  
-  // 更新 body class 以便全局樣式生效
-  if (isDarkMode.value) {
-    document.body.classList.add('dark-mode')
-  } else {
-    document.body.classList.remove('dark-mode')
-  }
+  storageSet(STORAGE_KEYS.darkMode, isDarkMode.value.toString())
+  track('theme_toggle', { theme: isDarkMode.value ? 'dark' : 'light' })
+  applyTheme()
 }
 
-// 初始化時讀取用戶偏好
-onMounted(async () => {
-  // 載入學年學期資訊
-  await loadSemesterInfo()
-  
-  const savedDarkMode = localStorage.getItem('darkMode')
-  if (savedDarkMode) {
-    isDarkMode.value = savedDarkMode === 'true'
-  } else {
-    // 檢測系統偏好
-    isDarkMode.value = window.matchMedia('(prefers-color-scheme: dark)').matches
-  }
-  
-  // 設置初始 body class
-  if (isDarkMode.value) {
-    document.body.classList.add('dark-mode')
-  }
+onMounted(() => {
+  // 沒有手動切換過時，依系統偏好決定
+  const saved = storageGet(STORAGE_KEYS.darkMode)
+  isDarkMode.value = saved
+    ? saved === 'true'
+    : window.matchMedia('(prefers-color-scheme: dark)').matches
+  applyTheme()
+  loadSemesterInfo()
 })
 </script>
 
 <style>
-:root {
-  /* 品牌色：--brand-2（深）只用在頂部導覽列，其餘互動元件一律用 --brand-1 的實色，不用漸層 */
+/* 全站色彩與尺寸都用變數定義，深色模式只需要換掉變數的值。
+   .theme-light／.theme-dark 讓單一元素不受網站目前的模式影響（匯出圖片時用來讀取另一種主題的顏色） */
+:root,
+.theme-light {
   --brand-1: #6c63d6;
   --brand-2: #4a3b8c;
+  --brand-text: #4a3b8c;
   --brand-tint: rgba(108, 99, 214, 0.08);
   --brand-tint-strong: rgba(108, 99, 214, 0.16);
   --brand-ring: rgba(108, 99, 214, 0.35);
 
+  --bg: #f0f2f8;
+  --surface: #ffffff;
+  --surface-2: #f6f7fb;
+  --surface-3: #eceef5;
+  --border: #e3e6ee;
+  --text: #1f2333;
+  --text-2: #5b6275;
+  --text-3: #6b7285;
+  --nav-bg: #4a3b8c;
+
   --danger: #e53e3e;
   --danger-strong: #c53030;
+  --danger-bg: #fdecea;
+  --danger-text: #b42318;
   --warning-bg: #fff8e6;
   --warning-border: #f0c96b;
   --warning-text: #8a6109;
+  --success-bg: #e6f6ec;
+  --success-text: #1e7a45;
 
-  --container-max: 1400px;
-  --container-pad: 1.5rem;
+  /* 課表色塊：依課程類別（必修／選修／通識／必選依系所）區分，紅色保留給衝堂 */
+  --kind-text: #23263a;
+  --kind-required-bg: #dcd6f7;
+  --kind-required-accent: #6c63d6;
+  --kind-elective-bg: #cfe0f5;
+  --kind-elective-accent: #3f7fd1;
+  --kind-general-bg: #cdebd6;
+  --kind-general-accent: #2f9e5b;
+  --kind-mixed-bg: #f8e3b0;
+  --kind-mixed-accent: #c98a0b;
+
+  --nav-h: 52px;
+  --tabbar-h: 58px;
+  --container-max: 1500px;
+  --gap: 1rem;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -142,7 +152,47 @@ onMounted(async () => {
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.18);
+}
+
+body.dark-mode,
+.theme-dark {
+  --brand-1: #6f65dd;
+  --brand-text: #cdc7f5;
+  --brand-tint: rgba(130, 121, 234, 0.14);
+  --brand-tint-strong: rgba(130, 121, 234, 0.26);
+
+  --bg: #13151c;
+  --surface: #1e222e;
+  --surface-2: #262b39;
+  --surface-3: #303648;
+  --border: #363c4f;
+  --text: #e7e9f0;
+  --text-2: #adb4c6;
+  --text-3: #9aa1b4;
+  --nav-bg: #1a1d28;
+
+  --danger-bg: #4a2226;
+  --danger-text: #ffb4ab;
+  --warning-bg: #3a2f12;
+  --warning-border: #5c4a1a;
+  --warning-text: #f0d78c;
+  --success-bg: #1d3a2a;
+  --success-text: #8fd9ab;
+
+  --kind-text: #f4f5f9;
+  --kind-required-bg: #4b418f;
+  --kind-required-accent: #a9a2f5;
+  --kind-elective-bg: #2f5480;
+  --kind-elective-accent: #7fb2f0;
+  --kind-general-bg: #2c6247;
+  --kind-general-accent: #7ad3a0;
+  --kind-mixed-bg: #6e5417;
+  --kind-mixed-accent: #e9c46a;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
 * {
@@ -152,17 +202,18 @@ onMounted(async () => {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
-    "Noto Sans TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f0f2f8;
-  color: #333;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC',
+    'Microsoft JhengHei', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
 }
 
-body.dark-mode {
-  background-color: #16181d;
-  color: #e0e0e0;
+button,
+input {
+  font-family: inherit;
+  color: inherit;
 }
 
 #app {
@@ -171,259 +222,120 @@ body.dark-mode {
   flex-direction: column;
 }
 
-/* 讓 RouterView 佔滿剩餘空間 */
-.router-view-container {
-  flex: 1;
-}
-
-/* 底部版權資訊：用中性色，避免品牌色在頁面首尾重複出現 */
-.app-footer {
-  background: #2d3142;
-  color: rgba(255, 255, 255, 0.75);
-  padding: 1.25rem var(--container-pad);
-  margin-top: auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.dark-mode .app-footer {
-  background: #14161d;
-  border-top: 1px solid #2a2d38;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
-
-.footer-left p,
-.footer-right p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.footer-left a {
-  color: rgba(255, 255, 255, 0.9);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.footer-left a:hover {
-  text-decoration: underline;
-}
-
-.footer-right a {
-  color: rgba(255, 255, 255, 0.85);
-  text-decoration: none;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-}
-
-.footer-right a:hover {
-  color: white;
-  background: rgba(255, 255, 255, 0.15);
-  text-decoration: underline;
-}
-
-/* 頂部導航欄：整站唯一使用飽和品牌色的地方，其餘元件維持素色 */
 .top-navbar {
-  background: var(--brand-2);
+  background: var(--nav-bg);
   color: white;
-  padding: 0.5rem var(--container-pad);
-  box-shadow: var(--shadow-md);
+  height: var(--nav-h);
+  padding: 0 var(--gap);
   position: sticky;
   top: 0;
-  z-index: 1000;
-}
-
-.dark-mode .top-navbar {
-  background: #232735;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 500;
+  box-shadow: var(--shadow-sm);
 }
 
 .navbar-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
 }
 
 .brand {
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  line-height: 1;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
 .app-title {
   font-size: 1.15rem;
   font-weight: 700;
-  margin: 0;
-  color: white;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.brand-subtitle {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.68);
+.unofficial-tag {
+  align-self: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
   cursor: help;
 }
 
-.brand-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 0.05rem 0.4rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.tooltip-container {
-  position: relative;
-  display: inline-flex;
-}
-
-.custom-tooltip {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.9);
-  color: white;
-  padding: 0.8rem 1rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  white-space: nowrap;
-  z-index: 1001;
-  margin-top: 0.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-}
-
-.custom-tooltip::after {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 6px solid transparent;
-  border-bottom-color: rgba(0, 0, 0, 0.9);
-}
-
-.dark-mode .custom-tooltip {
-  background: rgba(255, 255, 255, 0.95);
-  color: #1a202c !important;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.dark-mode .custom-tooltip::after {
-  border-bottom-color: rgba(255, 255, 255, 0.95);
-}
-
-/* 學期資訊、深色模式切換都不用膠囊底色包住，維持素色、輕量 */
 .semester-info {
   font-size: 0.8rem;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
 }
 
 .navbar-controls {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 
-.navbar-divider {
-  color: rgba(255, 255, 255, 0.3);
-  font-size: 0.8rem;
-}
-
-.theme-toggle-btn {
+.nav-btn {
   background: transparent;
   border: none;
   color: white;
-  padding: 0.3rem 0.5rem;
-  line-height: 1;
+  padding: 0.45rem 0.65rem;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.15s ease;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  transition: background-color 0.15s ease;
 }
 
-.theme-toggle-btn:hover {
+.nav-btn:hover {
   background: rgba(255, 255, 255, 0.14);
 }
 
-.theme-icon {
-  font-size: 1rem;
+.app-footer {
+  margin-top: auto;
+  padding: 0.9rem var(--gap);
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-3);
 }
 
-/* 黑暗模式全局樣式 */
-.dark-mode {
-  background-color: #1a1a1a;
-  color: #f7fafc;
+.footer-note {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
 }
 
-/* 確保所有文字都有足夠對比度 */
-.dark-mode * {
-  color: inherit;
+.app-footer a {
+  color: var(--text-2);
 }
 
-.dark-mode p, 
-.dark-mode span, 
-.dark-mode div:not(.course-chip):not(.btn) {
-  color: #e2e8f0;
-}
-
-.dark-mode small {
-  color: #cbd5e0;
-}
-
-/* 首頁各區塊（卡片、按鈕、課表、彈窗…）的深色樣式放在各自的元件與 assets/ui.css，這裡只保留全站共用的規則 */
-
-/* 響應式設計 */
-@media (max-width: 768px) {
-  .navbar-content {
-    flex-direction: column;
-    gap: 1rem;
-  }
-  
-  .app-title {
-    font-size: 1.1rem;
-  }
-
-  .top-navbar {
-    padding: 0.6rem 1rem;
-  }
-  
-  .footer-content {
-    flex-direction: column;
-    gap: 0.5rem;
-    text-align: center;
-  }
-  
-  .footer-left,
-  .footer-right {
-    width: 100%;
-  }
-  
+@media (max-width: 1024px) {
   .app-footer {
-    padding: 1rem;
+    display: none; /* 手機版底部是分頁列，同樣的說明放在使用說明視窗裡 */
+  }
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 1.05rem;
+  }
+
+  .brand {
+    gap: 0.4rem;
+  }
+
+  .semester-info {
+    font-size: 0.72rem;
+  }
+
+  .nav-label {
+    display: none;
   }
 }
 </style>
